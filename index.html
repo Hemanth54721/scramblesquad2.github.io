@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Exam Control Panel | 500 Centres &amp; Traceable Examination Ecosystem</title>
+<style>
+  :root {
+    --canvas: #F3F7FD;
+    --card: #FFFFFF;
+    --blue: #0F4CFE;
+    --blue-dark: #1D4ED8;
+    --blue-hover: #0B3ED6;
+    --blue-soft: #EEF4FF;
+    --blue-tint: #F5F8FF;
+    --blue-border: #D6E4FF;
+    --text: #111827;
+    --text-sec: #6B7280;
+    --text-muted: #9CA3AF;
+    --border: #EAEEF6;
+    --green: #16C768;
+    --green-dark: #059669;
+    --green-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --red: #EF4444;
+    --red-soft: #FEF2F2;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+    --shadow-card: 0 10px 30px rgba(15, 38, 95, 0.045);
+    --shadow-hover: 0 14px 36px rgba(15, 76, 254, 0.09);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 24px 20px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Bold Vivid Blue Examination Centre Names Everywhere */
+  .centre-name { color: var(--blue-dark) !important; font-weight: 700 !important; }
+  .centre-name-lg { color: var(--blue-dark) !important; font-weight: 800 !important; }
+  .mono { font-family: var(--font-mono); }
+
+  .shell { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+  /* ================= FLOATING WHITE TOP NAVBAR (MATCHING REFERENCE) ================= */
+  header.nav-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 14px 24px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 14px;
+    z-index: 50;
+  }
+  .brand-box {
+    display: flex; align-items: center; gap: 11px; cursor: pointer;
+    border: none; background: none; text-align: left;
+  }
+  .brand-emblem {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: var(--blue-soft); color: var(--blue);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.15; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+  nav.top-links {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding-left: 16px; border-left: 1px solid var(--border);
+  }
+  .nav-link {
+    border: none; background: transparent; color: var(--text-sec);
+    font-size: 13.5px; font-weight: 600; padding: 8px 13px; border-radius: 10px;
+    cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-link:hover { color: var(--blue); background: var(--blue-tint); }
+  .nav-link.active { color: var(--blue); background: var(--blue-soft); font-weight: 700; }
+  .nav-count {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+    background: var(--blue); color: #fff;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .ist-chip {
+    background: var(--blue-tint); color: var(--blue-dark); border: 1px solid var(--blue-border);
+    padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .bell-btn {
+    position: relative; width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: var(--blue-tint); color: var(--text);
+    cursor: pointer; display: grid; place-items: center;
+  }
+  .bell-btn:hover { background: var(--blue-soft); color: var(--blue); }
+  .bell-dot {
+    position: absolute; top: 4px; right: 4px; min-width: 15px; height: 15px;
+    border-radius: 999px; background: var(--blue); color: #fff;
+    font-size: 9.5px; font-weight: 800; display: grid; place-items: center; padding: 0 3px;
+  }
+
+  .profile-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: none; border: none; cursor: pointer; padding: 3px 6px; border-radius: 999px;
+  }
+  .profile-pill:hover { background: var(--blue-tint); }
+  .avatar-wrap { position: relative; width: 36px; height: 36px; }
+  .avatar-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #0F4CFE, #3B82F6); color: #fff;
+    display: grid; place-items: center; font-size: 12.5px; font-weight: 800;
+  }
+  .avatar-online {
+    position: absolute; bottom: 0; right: 0; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--green); border: 2px solid #fff;
+  }
+  .profile-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+
+  /* ================= FLOATING CARDS & LAYOUTS ================= */
+  .panel { display: none; animation: fadeIn 0.18s ease-out; }
+  .panel.active { display: flex; flex-direction: column; gap: 20px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-card);
+  }
+  .card-compact { padding: 16px 22px; }
+  .card-blue-solid {
+    background: var(--blue);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: 0 12px 28px rgba(15, 76, 254, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .white-pill-badge {
+    background: #FFFFFF; color: var(--blue); font-weight: 800; font-size: 11.5px;
+    padding: 5px 12px; border-radius: 999px; flex-shrink: 0;
+  }
+
+  /* Grids matching the exact airy composition of images.jpg */
+  .overview-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1020px) { .overview-main-grid { grid-template-columns: 1fr; } }
+
+  .left-stack { display: flex; flex-direction: column; gap: 20px; }
+  .right-stack { display: flex; flex-direction: column; gap: 20px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+  .col-5 { grid-column: span 5; } .col-7 { grid-column: span 7; }
+  .col-8 { grid-column: span 8; } .col-4 { grid-column: span 4; }
+  @media (max-width: 960px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .col-4, .col-5, .col-7, .col-8 { grid-column: span 12; }
+  }
+  @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  /* Horizontal Spotlight Bar & Centre Row Cards (Matching reference strip cards) */
+  .strip-row {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 16px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .strip-row:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+
+  .green-plus-circle {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--green); color: #fff;
+    display: inline-grid; place-items: center; font-weight: 800; font-size: 14px; flex-shrink: 0;
+  }
+
+  /* Pill Tags (Royal Blue Active + Soft Ice Blue Tags like reference card) */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: none; cursor: default; white-space: nowrap;
+  }
+  .pill-solid-blue { background: var(--blue); color: #FFFFFF; }
+  .pill-soft-blue { background: var(--blue-soft); color: var(--blue-dark); }
+  .pill-soft-green { background: var(--green-soft); color: var(--green-dark); }
+  .pill-soft-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-soft-red { background: var(--red-soft); color: var(--red); }
+  .pill-btn { cursor: pointer; transition: all 0.14s; }
+  .pill-btn:hover { filter: brightness(0.95); }
+
+  /* Milestones Progress Bars (Emerald Green like "Pros milestones") */
+  .ms-row { margin-bottom: 14px; }
+  .ms-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+  .ms-label { color: var(--text-sec); font-weight: 500; }
+  .ms-val { color: var(--text); font-weight: 700; }
+  .ms-track { height: 5px; background: #EEF2F7; border-radius: 999px; overflow: hidden; }
+  .ms-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.35s ease; }
+
+  /* Buttons & Inputs */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    cursor: pointer; border: none; transition: all 0.15s ease; white-space: nowrap;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--blue); color: #FFFFFF; box-shadow: 0 4px 14px rgba(15, 76, 254, 0.22); }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
+  .btn-soft { background: var(--blue-soft); color: var(--blue); }
+  .btn-soft:hover:not(:disabled) { background: #DFEAFE; }
+  .btn-ghost { background: #F5F7FB; color: var(--text-sec); }
+  .btn-ghost:hover:not(:disabled) { background: #E9EEF7; color: var(--text); }
+  .btn-success { background: var(--green-dark); color: #fff; }
+  .btn-success:hover:not(:disabled) { background: #047857; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #DC2626; }
+  .btn-sm { padding: 7px 13px; font-size: 12px; border-radius: 8px; }
+  .w-full { width: 100%; }
+
+  .label {
+    display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px;
+  }
+  .input, .select, .textarea {
+    width: 100%; padding: 10px 13px; border: 1.5px solid var(--border); border-radius: 11px;
+    background: #F9FBFF; color: var(--text); font-size: 13px; font-family: inherit; outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--blue); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(15, 76, 254, 0.10);
+  }
+
+  /* Drag-and-Drop Document Box (Matching bottom-right reference card) */
+  .dropzone {
+    border: 2px dashed var(--blue-border);
+    background: var(--blue-tint);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .dropzone:hover, .dropzone.dragover { border-color: var(--blue); background: var(--blue-soft); }
+
+  /* 500-Centre Compact Grid Matrix Mode */
+  .centres-grid-500 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 12px;
+  }
+  .centre-tile {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow-card);
+    border: 1.5px solid transparent;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .centre-tile:hover { border-color: var(--blue-border); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+  /* Live Sandbox Terminal */
+  .sandbox-console {
+    background: #0F172A; color: #E2E8F0; border-radius: 14px;
+    padding: 14px 16px; font-family: var(--font-mono); font-size: 12px;
+    line-height: 1.65; max-height: 240px; overflow-y: auto;
+  }
+  .c-ok { color: #34D399; } .c-warn { color: #FBBF24; }
+  .c-info { color: #60A5FA; } .c-alert { color: #F87171; font-weight: 700; }
+
+  /* Clean Tables */
+  .table-wrap { overflow-x: auto; width: 100%; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; text-align: left; background: #fff; }
+  th { background: #F8FAFF; border-bottom: 1px solid var(--border); padding: 10px 13px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+  td { border-bottom: 1px solid #F3F6FB; padding: 10px 13px; font-size: 13px; vertical-align: middle; }
+  tbody tr:hover { background: #F8FAFF; }
+
+  /* Student Exam UI */
+  .q-palette { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 5px; }
+  .q-dot { height: 30px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; color: var(--text-sec); }
+  .q-dot.current { border: 2px solid var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .q-dot.answered { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+  .option-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; background: #fff; }
+  .option-row.selected { border-color: var(--blue); background: var(--blue-soft); }
+
+  /* Modals & Toasts */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); z-index: 90; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #fff; border-radius: 20px; width: 100%; max-width: 960px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22); }
+  .modal-header { padding: 18px 24px; background: var(--blue-tint); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .modal-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
+
+  #toast-wrap { position: fixed; bottom: 22px; right: 22px; z-index: 99; display: flex; flex-direction: column; gap: 8px; }
+  .toast { padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2); }
+
+  .flex { display: flex; } .flex-wrap { flex-wrap: wrap; } .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; }
+  .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; }
+  .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; }
+  .text-xs { font-size: 12px; } .text-sm { font-size: 13px; } .text-muted { color: var(--text-muted); } .text-sec { color: var(--text-sec); }
+  .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+</style>
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<div class="shell">
+
+  <!-- ================= FLOATING WHITE TOP NAVBAR ================= -->
+  <header class="nav-card">
+    <div class="flex items-center gap-3 flex-wrap">
+      <button class="brand-box" onclick="switchPanel('overview')">
+        <div class="brand-emblem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" id="hdr-brand-title">Exam Control Panel</div>
+          <div class="brand-sub" id="hdr-brand-sub">GHOST PAPER • 500 Centres</div>
+        </div>
+      </button>
+
+      <nav class="top-links">
+        <button class="nav-link active" id="nav-overview" onclick="switchPanel('overview')">Explore</button>
+        <button class="nav-link" id="nav-centres" onclick="switchPanel('centres')">All 500 Centres <span class="nav-count" id="nav-500-badge">500</span></button>
+        <button class="nav-link" id="nav-sandbox" onclick="switchPanel('sandbox')">Leak Sandbox</button>
+        <button class="nav-link" id="nav-dispatch" onclick="switchPanel('dispatch')">Assign &amp; Send</button>
+        <button class="nav-link" id="nav-security" onclick="switchPanel('security')">Security <span class="nav-count" id="nav-q-badge" style="background:#16C768;">0/4</span></button>
+        <button class="nav-link" id="nav-student" onclick="switchPanel('student')">Student Portal</button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <div class="ist-chip" title="Live IST Clock for Trustee SHA-256 Auth">
+        <span class="live-dot"></span>
+        <span class="mono" id="hdr-live-clock">00:00:00</span>
+      </div>
+
+      <button class="bell-btn" title="Counter-Leak Alerts" onclick="switchPanel('sandbox')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="bell-dot" id="hdr-leak-dot">0</span>
+      </button>
+
+      <button class="profile-pill" onclick="openAdminLoginModal()" title="Trustee Sign-In (Gagan, Aditya, Rizwan, Hemanth)">
+        <div class="avatar-wrap">
+          <div class="avatar-circle" id="hdr-avatar">AD</div>
+          <span class="avatar-online"></span>
+        </div>
+        <span class="profile-name" id="hdr-admin-name">Aditya</span>
+        <span style="font-size:11px; color:var(--text-muted);">&#9662;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PANEL 1: OVERVIEW (EXACT CLEAN WHITE & ROYAL BLUE CARD LAYOUT)
+       ========================================================================= -->
+  <section id="panel-overview" class="panel active">
+    <div class="overview-main-grid">
+      <!-- LEFT COLUMN (WIDE) -->
+      <div class="left-stack">
+
+        <!-- TOP HORIZONTAL SPOTLIGHT BAR (Matching Annette Black / $1000 + / Contact card) -->
+        <div class="strip-row">
+          <div>
+            <div class="font-bold" style="font-size:15px;">VertechX 14 Examination Cycle 2026</div>
+            <div class="text-xs text-muted mt-1">&#128337; Strict 3-Hour Window &bull; Equal Difficulty 0.00 Avg</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="avatar-wrap" style="width:34px; height:34px;">
+              <div class="avatar-circle" style="width:34px; height:34px; font-size:11px;">GP</div>
+              <span class="avatar-online"></span>
+            </div>
+            <div>
+              <div class="centre-name text-sm" id="spot-centre-name">MVJCE Bengaluru Centre-001</div>
+              <div class="text-xs text-muted" id="spot-centre-sub">500 Centres (400 Online • 100 Offline)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div>
+              <div class="font-extrabold" style="font-size:16px;" id="spot-sent-val">0 / 500</div>
+              <div class="text-xs text-muted">Papers dispatched</div>
+            </div>
+            <span class="green-plus-circle">+</span>
+          </div>
+          <button class="btn btn-primary" onclick="switchPanel('centres')">Browse All 500</button>
+        </div>
+
+        <!-- TWO SIDE-BY-SIDE CARDS (Matching "We use cookies!" + "Individual tax return 2019" Pill Card) -->
+        <div class="grid-2">
+          <!-- Left Card: Visible Sandbox Quick Action (Cookie Card Layout) -->
+          <div class="card flex" style="flex-direction:column; justify-content:space-between; gap:16px;">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h2 style="font-size:16px; font-weight:800;">Live Leak Sandbox!</h2>
+                <span class="pill pill-soft-green" id="ov-sbx-pill">Ready</span>
+              </div>
+              <p class="text-sm text-sec" style="line-height:1.6;">
+                Isolate any suspected leak in an isolated sandbox, iterate <strong>each leaked question 1-by-1</strong> across all 500 centres, pinpoint the exact centre, and automatically assign a fresh <strong>0%-overlap 90-Q paper</strong>.
+              </p>
+            </div>
+            <div class="flex" style="flex-direction:column; gap:10px;">
+              <button class="btn btn-soft w-full" onclick="switchPanel('sandbox')">Configure Sandbox (5–90 Qs)</button>
+              <button class="btn btn-primary w-full" onclick="runQuickOverviewSandbox()">Run Blind 500-Centre Trace</button>
+            </div>
+          </div>
+
+          <!-- Middle Card: Active Exam Blueprint & Quorum Tags (Tax Return Pill Card Layout) -->
+          <div class="card flex" style="flex-direction:column; justify-content:space-between; gap:16px;">
+            <div>
+              <div class="flex justify-between items-start mb-1">
+                <div>
+                  <h2 style="font-size:16px; font-weight:800;" class="centre-name" id="ov-bp-centre">MVJCE Bengaluru Centre-001</h2>
+                  <div class="text-xs text-muted mt-1">&#128337; <span id="ov-bp-paper">PAPER-V1</span> &bull; 90 Questions</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" style="padding:4px 9px;" onclick="switchPanel('dispatch')">&#8942;</button>
+              </div>
+
+              <div class="pill-row mt-3">
+                <span class="pill pill-solid-blue">Equal Difficulty 0.00</span>
+                <span class="pill pill-soft-blue">3,000-Q Bank</span>
+                <span class="pill pill-soft-blue">9 / Topic</span>
+                <span class="pill pill-soft-blue">&le; 6 / Setter</span>
+                <span class="pill pill-soft-blue">20% Offline &le;200B</span>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-2">
+              <div>
+                <div class="font-extrabold" style="font-size:17px;" id="ov-quorum-big">0 / 4</div>
+                <div class="text-xs text-muted">Trustee Quorum (3 req.)</div>
+              </div>
+              <button class="btn btn-primary" onclick="quickAuthorizeAndDispatch()">Authorize 3/4 &amp; Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE SANDBOX TERMINAL OUTPUT CARD -->
+        <div class="card card-compact">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <div>
+              <strong class="text-sm">Visible Sandbox Terminal</strong>
+              <span class="text-xs text-muted" style="margin-left:8px;" id="ov-sbx-meta">Click "Run Blind 500-Centre Trace" above to watch live question-by-question isolation</span>
+            </div>
+            <button class="btn btn-soft btn-sm" onclick="switchPanel('sandbox')">Full Sandbox Table &rarr;</button>
+          </div>
+          <div class="sandbox-console" id="ov-sbx-console">
+<div class="c-info">[SANDBOX READY] 500 examination centres x 3,000 questions indexed in ghost_paper.db.</div>
+<div class="c-info">[INFO] Run a blind trace to iterate each question (500 -&gt; ~20 -&gt; 1) and assign a new 0%-overlap paper.</div>
+          </div>
+          <div id="ov-sbx-result" class="mt-3" style="display:none;"></div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (MILESTONES CARD + SOLID ROYAL BLUE BANNER) -->
+      <div class="right-stack">
+        <!-- PROS MILESTONES CARD (Matching green progress bars + blue area spline chart) -->
+        <div class="card" style="padding-bottom:0; overflow:hidden;">
+          <div class="flex justify-between items-center mb-4">
+            <h2 style="font-size:16px; font-weight:800;">System Milestones</h2>
+            <span class="text-muted" title="Live SQLite metrics">&#9432;</span>
+          </div>
+
+          <div class="ms-row">
+            <div class="ms-head"><span class="ms-label">Trustee Quorum</span><span class="ms-val" id="ms-quorum-txt">0/4</span></div>
+            <div class="ms-track"><div class="ms-fill" id="ms-quorum-bar" style="width:0%;"></div></div>
+          </div>
+
+          <div class="ms-row">
+            <div class="ms-head"><span class="ms-label">Clean Question Bank</span><span class="ms-val" id="ms-bank-txt">3,000/3,000</span></div>
+            <div class="ms-track"><div class="ms-fill" id="ms-bank-bar" style="width:100%;"></div></div>
+          </div>
+
+          <div class="ms-row">
+            <div class="ms-head"><span class="ms-label">Centres Dispatched</span><span class="ms-val" id="ms-sent-txt">0/500</span></div>
+            <div class="ms-track"><div class="ms-fill" id="ms-sent-bar" style="width:0%;"></div></div>
+          </div>
+
+          <!-- Smooth Blue Area Spline Chart (Matching reference image) -->
+          <div style="margin: 18px -24px 0; position:relative;">
+            <div style="position:absolute; top:14px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:7px;" id="chart-tooltip-pill">500 Centres</div>
+            <svg viewBox="0 0 330 120" width="100%" height="118" preserveAspectRatio="none" style="display:block;">
+              <defs>
+                <linearGradient id="blueAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0F4CFE" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#0F4CFE" stop-opacity="0.01"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,78 C35,40 65,36 98,58 C128,76 146,52 165,52 C192,52 204,92 238,92 C270,92 294,76 330,96 L330,120 L0,120 Z" fill="url(#blueAreaGrad)"/>
+              <path d="M0,78 C35,40 65,36 98,58 C128,76 146,52 165,52 C192,52 204,92 238,92 C270,92 294,76 330,96" fill="none" stroke="#1E3A8A" stroke-width="2"/>
+              <circle cx="165" cy="52" r="4.5" fill="#FFFFFF" stroke="#0F4CFE" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- SOLID ROYAL BLUE ACCENT CARD (Matching [CPA] Certified Public Accountant card) -->
+        <div class="card-blue-solid" style="cursor:pointer;" onclick="switchPanel('centres')">
+          <div class="flex items-center gap-3">
+            <span class="white-pill-badge">500</span>
+            <div>
+              <div style="font-size:13.5px; font-weight:700;">All 500 Centres Live</div>
+              <div style="font-size:11px; opacity:0.82;">Click to inspect &amp; dispatch</div>
+            </div>
+          </div>
+          <span style="width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,0.2); display:grid; place-items:center; font-size:13px;">&rarr;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL-WIDTH HORIZONTAL CENTRE SPOTLIGHT BAR (Matching bottom strip "← Individual tax return | Pass | Send offer") -->
+    <div class="strip-row">
+      <div class="flex items-center gap-3">
+        <span style="color:var(--text-muted); font-size:18px;">&#127979;</span>
+        <div>
+          <div class="centre-name" style="font-size:15px;" id="bar2-centre-name">MSRIT Mathikere Centre-005 [OFFLINE 20%]</div>
+          <div class="text-xs" style="color:var(--green-dark); font-weight:600;">Offline-Resilient &le;200B QR Enabled &bull; Instant Counter-Leak Ready</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div>
+          <div class="font-extrabold mono" style="font-size:15px;" id="bar2-payload-bytes">77 / 200 B</div>
+          <div class="text-xs text-muted">Signed offline payload</div>
+        </div>
+        <span class="green-plus-circle">+</span>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn btn-soft" onclick="openPaperModal('CENTRE-005')">Inspect 90 Qs</button>
+        <button class="btn btn-primary" onclick="sendPaperDirect('CENTRE-005')">Send Paper</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM 3-CARD ROW (Matching CPA pill + Latest transactions + Drop document here) -->
+    <div class="grid-3">
+      <!-- Card A: 3-Member Gate Badge Card -->
+      <div class="card flex" style="flex-direction:column; justify-content:space-between; gap:14px;">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="pill pill-solid-blue">SEC</span>
+            <strong class="text-sm">3-Member Centre Gate</strong>
+          </div>
+          <span class="pill pill-soft-amber" id="ov-mg-pill">Locked</span>
+        </div>
+        <p class="text-xs text-sec">Verify 3 distinct passcodes (<code>ck7007</code>, <code>ks9009</code>, <code>ui1080</code>) + IST SHA-256 Trustees.</p>
+        <button class="btn btn-soft btn-sm w-full" onclick="switchPanel('security')">Open Security Controls</button>
+      </div>
+
+      <!-- Card B: Latest Dispatches & Audits (Matching "Latest transactions +8.6%") -->
+      <div class="card flex" style="flex-direction:column; justify-content:space-between; gap:12px;">
+        <div class="flex justify-between items-center">
+          <strong style="font-size:15px;">Latest Activity</strong>
+          <span class="pill pill-soft-green" id="ov-audit-trend">&#8599; 0 Countered</span>
+        </div>
+        <div id="ov-latest-list" class="text-xs text-sec" style="display:flex; flex-direction:column; gap:7px;">
+          <div>All 500 balanced papers generated in <code>ghost_paper.db</code>.</div>
+        </div>
+        <button class="btn btn-ghost btn-sm w-full" onclick="switchPanel('dispatch')">View Full Dispatch Log</button>
+      </div>
+
+      <!-- Card C: Drag-and-Drop Leaked .TXT Upload (Matching "Drop document here or upload manually") -->
+      <div class="card">
+        <div class="dropzone" id="ov-dropzone" onclick="document.getElementById('ov-file-input').click()"
+             ondragover="event.preventDefault(); this.classList.add('dragover');"
+             ondragleave="this.classList.remove('dragover');"
+             ondrop="handleDroppedLeakFile(event)">
+          <div style="font-size:22px; color:var(--blue); margin-bottom:4px;">&#128196;</div>
+          <div class="font-bold text-sm">Drop leaked .txt here</div>
+          <div class="text-xs text-muted mt-1">or click to upload manually for SequenceMatcher tracing</div>
+          <input type="file" id="ov-file-input" accept=".txt" style="display:none;" onchange="handleSelectedLeakFile(this)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 2: ALL 500 EXAMINATION CENTRES EXPLORER (FULL 500 DISPLAY!)
+       ========================================================================= -->
+  <section id="panel-centres" class="panel">
+    <!-- Top Search, Filter Pills & View Mode Bar -->
+    <div class="card">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div>
+          <h1 style="font-size:21px; font-weight:800;">All 500 Examination Centres Directory</h1>
+          <p class="text-xs text-sec mt-1">Every centre from <code>CENTRE-001</code> to <code>CENTRE-500</code> with bold blue names, live paper set, equal difficulty, and 1-click Send / Counter-Leak actions.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-soft btn-sm" id="btn-view-rows" onclick="setCentresViewMode('rows')">Row Cards</button>
+          <button class="btn btn-ghost btn-sm" id="btn-view-grid" onclick="setCentresViewMode('grid')">500 Grid Matrix</button>
+          <button class="btn btn-primary btn-sm" onclick="bulkDispatchAll()">&#9993; Send to All 500</button>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="pill-row mb-4" id="centre-filter-pills">
+        <button class="pill pill-solid-blue pill-btn" data-flt="all" onclick="setCentreFilter('all')">All Centres (<span id="fc-all">500</span>)</button>
+        <button class="pill pill-soft-blue pill-btn" data-flt="online" onclick="setCentreFilter('online')">Online (<span id="fc-online">400</span>)</button>
+        <button class="pill pill-soft-amber pill-btn" data-flt="offline" onclick="setCentreFilter('offline')">Offline 20% (<span id="fc-offline">100</span>)</button>
+        <button class="pill pill-soft-green pill-btn" data-flt="sent" onclick="setCentreFilter('sent')">Sent (<span id="fc-sent">0</span>)</button>
+        <button class="pill pill-soft-red pill-btn" data-flt="reissued" onclick="setCentreFilter('reissued')">Countered V2+ (<span id="fc-reissued">0</span>)</button>
+        <button class="pill pill-soft-blue pill-btn" data-flt="locked" onclick="setCentreFilter('locked')">Locked (<span id="fc-locked">500</span>)</button>
+      </div>
+
+      <!-- Search & Per-Page Selector (Including Show All 500!) -->
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div style="flex:1; min-width:240px;">
+          <input id="reg-search" class="input" placeholder="Search any of 500 centres by ID (CENTRE-342), city (Bengaluru, Mumbai...), or Paper ID..." oninput="regPage=1; renderCentresRegistry();">
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs text-muted font-bold">Show:</span>
+          <select id="reg-per-page" class="select" style="width:155px;" onchange="regPage=1; renderCentresRegistry();">
+            <option value="25">25 per page</option>
+            <option value="50" selected>50 per page</option>
+            <option value="100">100 per page</option>
+            <option value="500">Show All 500 at Once</option>
+          </select>
+          <span class="pill pill-soft-blue mono" id="reg-range-label">1–50 of 500</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Top Bar -->
+    <div class="flex justify-between items-center flex-wrap gap-2" id="reg-pager-bar">
+      <div class="text-xs text-sec font-bold" id="reg-summary-txt">Showing 50 of 500 centres</div>
+      <div class="flex gap-2">
+        <button class="btn btn-soft btn-sm" id="pg-first" onclick="goRegPage(1)">&laquo; First</button>
+        <button class="btn btn-soft btn-sm" id="pg-prev" onclick="goRegPage(regPage - 1)">&larr; Prev</button>
+        <span class="pill pill-solid-blue mono" id="pg-num-pill">Page 1 / 10</span>
+        <button class="btn btn-soft btn-sm" id="pg-next" onclick="goRegPage(regPage + 1)">Next &rarr;</button>
+        <button class="btn btn-soft btn-sm" id="pg-last" onclick="goRegPage(regTotalPages)">Last &raquo;</button>
+      </div>
+    </div>
+
+    <!-- Dynamic 500 Centres Container (Renders either Reference-Style Row Cards or 500-Tile Grid) -->
+    <div id="centres-display-mount" style="display:flex; flex-direction:column; gap:12px;"></div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 3: VISIBLE QUESTION-BY-QUESTION LEAK SANDBOX & FORENSICS
+       ========================================================================= -->
+  <section id="panel-sandbox" class="panel">
+    <div class="card">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div>
+          <span class="pill pill-solid-blue mb-2">ISOLATED FORENSIC SANDBOX</span>
+          <h1 style="font-size:21px; font-weight:800;">Question-by-Question Leak Tracer &amp; Auto-New-Paper Assigner</h1>
+          <p class="text-xs text-sec mt-1">Iterates every leaked question one-by-one across all 500 centres, isolates the exact source centre, and automatically assigns a new 0%-overlap 90-Q paper.</p>
+        </div>
+        <span class="pill pill-soft-green" id="sbx-status-pill">Ready • 500-Centre Index</span>
+      </div>
+
+      <div class="grid-4 mb-3">
+        <div>
+          <label class="label">1. Leak Centre (All 500 Available)</label>
+          <select id="sbx-centre-select" class="select centre-name">
+            <option value="RANDOM">Blind Random Centre (Hidden — Any of 500)</option>
+          </select>
+        </div>
+        <div>
+          <label class="label">2. Questions to Iterate</label>
+          <select id="sbx-count-select" class="select font-bold">
+            <option value="5">5 Leaked Questions</option>
+            <option value="10" selected>10 Leaked Questions</option>
+            <option value="15">15 Leaked Questions</option>
+            <option value="30">30 Leaked Questions</option>
+            <option value="90">All 90 Questions (Full Paper)</option>
+          </select>
+        </div>
+        <div>
+          <label class="label">3. Capture Format</label>
+          <select id="sbx-mode-select" class="select">
+            <option value="exact" selected>Exact Question Text</option>
+            <option value="paraphrased">Paraphrased Photo (SequenceMatcher &ge;0.72)</option>
+          </select>
+        </div>
+        <div class="flex" style="flex-direction:column; justify-content:flex-end;">
+          <button class="btn btn-primary w-full" id="sbx-run-btn" onclick="runFullSandbox()">&#9654; Start Sandbox Trace</button>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="label">Optional: Paste Custom Leaked Questions or Upload .TXT</label>
+        <textarea id="sbx-custom-input" class="textarea mono text-xs" rows="3" placeholder="Leave blank to stage from selected/random centre, or paste leaked lines here..."></textarea>
+      </div>
+
+      <div class="flex items-center gap-2 mb-4">
+        <input type="checkbox" id="sbx-auto-reissue" checked style="accent-color:var(--blue); width:16px; height:16px;">
+        <label for="sbx-auto-reissue" class="text-xs font-bold" style="cursor:pointer;">Automatically quarantine leaked questions, assign a brand-new 0%-overlap 90-Q paper to the leaked centre, and send if 3/4 Quorum is met</label>
+      </div>
+
+      <div id="sbx-verdict-box" style="display:none;" class="mb-4"></div>
+
+      <div class="mb-4">
+        <div class="flex justify-between items-center mb-1">
+          <label class="label" style="margin-bottom:0;">Live Sandbox Console</label>
+          <span class="mono text-xs text-muted" id="sbx-progress-meta">Waiting for run...</span>
+        </div>
+        <div class="sandbox-console" id="sbx-console-out">
+<div class="c-info">[SANDBOX] Select any of the 500 centres (or Blind Random) and click "Start Sandbox Trace".</div>
+        </div>
+      </div>
+
+      <div id="sbx-steps-wrap" style="display:none;">
+        <label class="label">Question-by-Question Narrowing Table (500 Centres &rarr; 1 Exact Centre)</label>
+        <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
+          <table>
+            <thead><tr><th>Step</th><th>Iterated Question</th><th>Matched Q-ID</th><th>Method</th><th>Centres w/ Q</th><th>Narrowed</th><th>Leading Exam Centre</th><th>Status</th></tr></thead>
+            <tbody id="sbx-steps-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex justify-between items-center mb-3">
+        <h2 style="font-size:16px; font-weight:800;">Recent Sandbox Runs &amp; Counter-Leak Audit Trail</h2>
+        <span class="pill pill-soft-blue">Saved to sandbox_runs/</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Leaked Centre</th><th>Old &rarr; New Paper</th><th>Quarantined</th><th>Rescheduled Slot</th><th>Payload</th></tr></thead>
+          <tbody id="admin-audit-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 4: ADMIN PORTAL — ASSIGN & SEND PAPERS
+       ========================================================================= -->
+  <section id="panel-dispatch" class="panel">
+    <div class="strip-row">
+      <div>
+        <h1 style="font-size:20px; font-weight:800;">Admin Paper Assignment &amp; Dispatch</h1>
+        <div class="text-xs text-sec mt-1">Assign current or fresh 0%-overlap papers to any of the 500 centres and send under 3-of-4 Trustee Quorum.</div>
+      </div>
+      <div class="flex gap-2 flex-wrap items-center">
+        <span class="pill pill-soft-amber" id="disp-quorum-badge">Quorum: 0 / 4</span>
+        <button class="btn btn-soft btn-sm" onclick="quickAuthorizeThree()">Authorize 3/4 Trustees</button>
+        <button class="btn btn-primary btn-sm" id="btn-bulk-send-500" onclick="bulkDispatchAll()">&#9993; Send All 500 Papers</button>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <div class="col-7 card">
+        <h2 style="font-size:16px; font-weight:800;" class="mb-3">Assign &amp; Send to Specific Centre (All 500 Selectable)</h2>
+        <div class="grid-2 mb-3">
+          <div>
+            <label class="label">Target Examination Centre</label>
+            <select id="disp-centre-select" class="select centre-name" onchange="renderDispatchPreview()"></select>
+          </div>
+          <div>
+            <label class="label">Allotted 3-Hour Exam Slot</label>
+            <select id="disp-slot-select" class="select">
+              <option value="KEEP">Keep Current Allotted Slot</option>
+              <option value="0" selected>Start Immediately (Active 3h Window)</option>
+              <option value="15">Schedule +15 Minutes (Locked)</option>
+              <option value="30">Schedule +30 Minutes (Rescheduled)</option>
+              <option value="-240">Mark Expired (-4 Hours)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mb-4">
+          <input type="checkbox" id="disp-fresh-paper" style="accent-color:var(--blue); width:16px; height:16px;">
+          <label for="disp-fresh-paper" class="text-xs font-bold" style="cursor:pointer;">Generate &amp; Assign a BRAND-NEW 90-Q equal-difficulty paper (0% overlap) before sending</label>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button class="btn btn-primary" onclick="adminAssignAndSend(false)">&#9993; Assign &amp; Send Paper</button>
+          <button class="btn btn-danger" onclick="adminAssignAndSend(true)">&#9889; Counter Leak: New Paper &amp; Send</button>
+          <button class="btn btn-soft" onclick="downloadCentreTxt(document.getElementById('disp-centre-select').value)">Export .TXT</button>
+        </div>
+        <div id="disp-status-box" style="background:var(--blue-tint); border-radius:12px; padding:14px;" class="text-xs"></div>
+      </div>
+
+      <div class="col-5 card">
+        <div class="flex justify-between items-center mb-3">
+          <h2 style="font-size:16px; font-weight:800;">&le;200-Byte Offline QR</h2>
+          <span class="pill pill-soft-green mono" id="off-bytes-badge">0 / 200 B</span>
+        </div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="centre-name text-sm" id="off-centre-title">--</span>
+          <span class="pill pill-soft-blue" id="off-channel-badge">Online</span>
+        </div>
+        <div class="flex gap-2 mb-3">
+          <input id="off-payload-input" class="input mono text-xs" readonly>
+          <button class="btn btn-soft btn-sm" onclick="copyOfflinePayload()">Copy</button>
+        </div>
+        <div class="flex items-center gap-3" style="background:var(--blue-tint); border-radius:12px; padding:12px;">
+          <div id="off-qr-box" style="width:88px; height:88px; flex-shrink:0;"></div>
+          <div class="text-xs">
+            <div class="font-bold mono" id="off-qr-title">--</div>
+            <div class="mono text-muted mt-1" id="off-qr-hash">--</div>
+            <div class="text-sec mt-1">Cryptographically signed for offline centres.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px; font-weight:800;" class="mb-3">Paper Dispatch History (SQLite `dispatch_log`)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Examination Centre</th><th>Paper ID</th><th>Action</th><th>Channel</th><th>Payload</th><th>Sent By</th></tr></thead>
+          <tbody id="dispatch-log-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 5: SECURITY SYSTEM (3/4 TRUSTEES + 3-MEMBER GATE + IST MONITOR)
+       ========================================================================= -->
+  <section id="panel-security" class="panel">
+    <div class="card">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div>
+          <h1 style="font-size:20px; font-weight:800;">3-of-4 Trustee Collective Authorization</h1>
+          <p class="text-xs text-sec mt-1">Trustees: <strong>Gagan, Aditya, Rizwan, Hemanth</strong> &bull; Password = <code>Name + IST 12h Time</code> (e.g., <code>Aditya<span id="sec-ist-ex">1257</span></code>).</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-soft btn-sm" onclick="quickAuthorizeThree()">Demo: Authorize 3/4 Trustees</button>
+          <button class="btn btn-primary btn-sm" id="sec-dispatch-btn" disabled onclick="bulkDispatchAll()">Send All 500 Papers</button>
+          <button class="btn btn-ghost btn-sm" onclick="rebuildSqliteBank()">Rebuild 3,000 Qs &amp; 500 Papers</button>
+        </div>
+      </div>
+      <div class="ms-row">
+        <div class="ms-head"><span class="ms-label">Quorum Progress (<span id="quorum-count-text">0</span> / 4 Approved)</span><span class="ms-val" id="quorum-status-text">LOCKED</span></div>
+        <div class="ms-track"><div class="ms-fill" id="quorum-bar" style="width:0%;"></div></div>
+      </div>
+      <div class="grid-4 mt-3" id="trustee-cards-grid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="flex justify-between items-center mb-3">
+          <h2 style="font-size:16px; font-weight:800;">3-Member Centre Portal Gate</h2>
+          <span class="pill pill-soft-amber" id="member-gate-badge">Locked</span>
+        </div>
+        <p class="text-xs text-sec mb-3">Verifies 3 distinct passcodes (<code>ck7007</code>, <code>ks9009</code>, <code>ui1080</code>) via SHA-256.</p>
+        <div class="mb-2"><label class="label">Centre Name</label><input id="mg-center" class="input" value="MVJCE BENGALURU"></div>
+        <div class="grid-3 mb-3" style="gap:8px;">
+          <div><label class="label">Member 1</label><input id="mg-pw1" type="password" class="input mono text-xs" placeholder="ck7007"></div>
+          <div><label class="label">Member 2</label><input id="mg-pw2" type="password" class="input mono text-xs" placeholder="ks9009"></div>
+          <div><label class="label">Member 3</label><input id="mg-pw3" type="password" class="input mono text-xs" placeholder="ui1080"></div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-primary btn-sm" onclick="verifyMemberGate()">Verify 3 Members</button>
+          <button class="btn btn-soft btn-sm" onclick="fillMemberDemo()">Auto-Fill Demo</button>
+        </div>
+        <div id="mg-feedback" class="text-xs font-bold mt-2"></div>
+      </div>
+
+      <div class="card">
+        <div class="flex justify-between items-center mb-3">
+          <h2 style="font-size:16px; font-weight:800;">3-Hour IST GitHub Portal Monitor</h2>
+          <span class="pill pill-soft-blue" id="pm-state-badge">Checking</span>
+        </div>
+        <div class="mb-2"><label class="label">Monitored Portal URL</label><input id="pm-url" class="input mono text-xs" value="https://github.com/Hemanth54721/-scramblesquad.git"></div>
+        <div class="grid-2 mb-3" style="gap:8px;">
+          <div><label class="label">Window Start (IST)</label><input id="pm-start" type="datetime-local" class="input mono text-xs"></div>
+          <div class="flex gap-2" style="align-items:flex-end;">
+            <button class="btn btn-primary btn-sm" onclick="savePortalMonitorConfig()">Save</button>
+            <button class="btn btn-soft btn-sm" onclick="pingPortalMonitor(true)">Ping Now</button>
+          </div>
+        </div>
+        <div id="pm-log" class="sandbox-console" style="max-height:92px; padding:10px 12px;">Checking status...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 6: STUDENT EXAMINATION PORTAL
+       ========================================================================= -->
+  <section id="panel-student" class="panel">
+    <div id="student-login-gate" style="max-width:480px; margin:12px auto;">
+      <div class="card" style="padding:28px;">
+        <span class="pill pill-solid-blue mb-2">CANDIDATE PORTAL</span>
+        <h1 style="font-size:24px; font-weight:800; color:var(--blue);">Examination Portal</h1>
+        <p class="text-sm text-sec mt-1 mb-4">Login with your <strong>Name</strong> and Password = <strong>Name + Any Number</strong> (e.g., <code>Rahul101</code>).</p>
+        <div class="mb-3"><label class="label">Student Name</label><input id="stu-login-name" class="input" value="Rahul"></div>
+        <div class="mb-3"><label class="label">Password (Name + Any Number)</label><input id="stu-login-pw" class="input mono" value="Rahul101" onkeydown="if(event.key==='Enter') handleStudentLogin()"></div>
+        <div class="mb-4"><label class="label">Assigned Examination Centre (All 500)</label><select id="stu-login-centre" class="select centre-name"></select></div>
+        <div id="stu-login-err" class="text-xs font-bold mb-3" style="color:var(--red); display:none;"></div>
+        <button class="btn btn-primary w-full" onclick="handleStudentLogin()">Enter Examination Portal &rarr;</button>
+      </div>
+    </div>
+
+    <div id="student-dashboard" style="display:none; flex-direction:column; gap:18px;">
+      <div class="strip-row">
+        <div>
+          <span class="pill pill-solid-blue mb-1">EXAMINATION PORTAL</span>
+          <div id="stu-centre-banner" class="centre-name-lg mt-1" style="font-size:20px;"></div>
+          <div class="text-xs text-sec mt-1">Candidate: <strong id="stu-name-disp"></strong> &bull; Paper: <strong id="stu-paper-disp" class="mono"></strong> &bull; Slot: <strong id="stu-slot-disp" class="mono"></strong></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div style="background:var(--blue-soft); border-radius:12px; padding:10px 16px; text-align:center;">
+            <div class="text-xs text-muted font-bold">3-HOUR TIMER</div>
+            <div id="stu-timer-val" class="mono font-extrabold" style="font-size:20px; color:var(--blue);">03:00:00</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="handleStudentLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div id="stu-reschedule-notice" style="display:none; background:var(--green-soft); border:1.5px solid #A7F3D0; border-radius:14px; padding:14px 18px;">
+        <div class="flex justify-between items-center"><strong style="color:var(--green-dark); font-size:13.5px;">&check; New Equal-Difficulty Paper Assigned &amp; Sent to Your Centre</strong><span id="stu-resched-badge" class="pill pill-solid-blue mono"></span></div>
+        <p id="stu-resched-text" class="text-xs mt-1" style="color:var(--green-dark);"></p>
+      </div>
+
+      <div id="stu-lock-screen" class="card" style="display:none; text-align:center; padding:44px 24px;">
+        <div style="font-size:34px;">&#128274;</div>
+        <h2 id="stu-lock-title" style="font-size:20px; font-weight:800; margin-top:8px;">Paper Sealed</h2>
+        <p id="stu-lock-desc" class="text-sm text-sec mt-2" style="max-width:540px; margin:8px auto 0;"></p>
+        <div id="stu-lock-countdown" class="mono font-extrabold mt-4" style="font-size:26px; color:var(--blue);"></div>
+        <button class="btn btn-soft btn-sm mt-4" onclick="switchPanel('dispatch')">Admin: Authorize 3/4 Quorum &amp; Send Paper</button>
+      </div>
+
+      <div id="stu-exam-interface" style="display:none;" class="grid-12">
+        <div class="col-8 card" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="flex justify-between items-center flex-wrap gap-2">
+            <div class="pill-row"><span class="pill pill-solid-blue mono" id="exam-q-num">Q 1/90</span><span class="pill pill-soft-blue" id="exam-q-topic">Topic</span><span class="pill pill-soft-amber" id="exam-q-diff">Tier</span></div>
+            <span class="text-xs mono text-muted" id="exam-q-id">Q0001</span>
+          </div>
+          <div id="exam-q-stem" style="font-size:16px; font-weight:700;"></div>
+          <div id="exam-options-wrap" class="flex" style="flex-direction:column; gap:10px;"></div>
+          <div class="flex justify-between mt-2" style="border-top:1px solid var(--border); padding-top:14px;">
+            <button class="btn btn-ghost" onclick="moveExamQuestion(-1)">&larr; Previous</button>
+            <button class="btn btn-danger" onclick="submitStudentExam(false)">Submit Exam</button>
+            <button class="btn btn-primary" onclick="moveExamQuestion(1)">Next &rarr;</button>
+          </div>
+        </div>
+        <div class="col-4 card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="flex justify-between items-center"><strong class="text-sm">90-Question Palette</strong><span class="pill pill-soft-green" id="exam-answered-count">0 / 90</span></div>
+          <div class="ms-track"><div id="exam-progress-bar" class="ms-fill" style="width:0%;"></div></div>
+          <div class="q-palette" id="exam-palette"></div>
+        </div>
+      </div>
+
+      <div id="stu-submitted-box" class="card" style="display:none; text-align:center; padding:38px 24px;">
+        <span class="pill pill-soft-green mb-2">Submitted &amp; Saved in ghost_paper.db</span>
+        <h2 style="font-size:22px; font-weight:800;">Examination Completed</h2>
+        <p id="stu-submit-summary" class="text-sm text-sec mt-2"></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ADMIN TRUSTEE LOGIN MODAL -->
+<div class="modal-backdrop" id="admin-login-modal" onclick="if(event.target===this) closeAdminLoginModal()">
+  <div class="modal-box" style="max-width:450px;">
+    <div class="modal-header">
+      <div><strong style="font-size:16px; color:var(--blue);">Trustee Sign-In</strong><div class="text-xs text-sec">Gagan, Aditya, Rizwan, Hemanth</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="closeAdminLoginModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--blue-soft); border-radius:10px; padding:11px 13px;" class="text-xs mb-3">
+        <strong>Dynamic IST SHA-256 Password (Max 3 Attempts):</strong><br>
+        Valid right now: <span class="mono font-bold" style="color:var(--blue);" id="admin-pw-hint">Aditya1257</span>
+      </div>
+      <div class="mb-3">
+        <label class="label">Trustee Name</label>
+        <select id="admin-login-name" class="select font-bold" onchange="updateAdminPwHint()">
+          <option value="Gagan">Gagan</option>
+          <option value="Aditya" selected>Aditya</option>
+          <option value="Rizwan">Rizwan</option>
+          <option value="Hemanth">Hemanth</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="label">Password (Name + Current IST Time)</label>
+        <input id="admin-login-pw" type="password" class="input mono" placeholder="e.g., Aditya1257" onkeydown="if(event.key==='Enter') handleAdminLogin()">
+      </div>
+      <div id="admin-login-err" class="text-xs font-bold mb-3" style="color:var(--red); display:none;"></div>
+      <button class="btn btn-primary w-full" onclick="handleAdminLogin()">Authenticate Trustee</button>
+      <button class="btn btn-soft btn-sm w-full mt-2" onclick="autoFillAdminLogin()">Auto-Fill Current IST Password (Demo)</button>
+    </div>
+  </div>
+</div>
+
+<!-- 90-QUESTION PAPER INSPECTOR MODAL -->
+<div class="modal-backdrop" id="paper-modal" onclick="if(event.target===this) closePaperModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><div id="modal-centre-title" class="centre-name-lg" style="font-size:18px;"></div><div id="modal-paper-meta" class="text-xs text-sec mono mt-1"></div></div>
+      <button class="btn btn-ghost btn-sm" onclick="closePaperModal()">Close &times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Q-ID</th><th>Topic</th><th>Setter</th><th>Difficulty</th><th>Question</th></tr></thead>
+          <tbody id="modal-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let adminName = 'Aditya';
+let regPage = 1;
+let regTotalPages = 10;
+let regFilter = 'all';
+let centresViewMode = 'rows'; // 'rows' | 'grid'
+let studentToken = null;
+let studentData = null;
+let currentQIndex = 0;
+
+/* =========================================================================
+   STANDALONE GITHUB PAGES IN-BROWSER ENGINE (Mirrors Python SQLite Backend)
+   Pre-indexed by topic for instant <25ms boot across all 500 centres!
+   ========================================================================= */
+const STATIC_ENGINE = (() => {
+  const TOPICS = [
+    "Topic 1: Cryptography & PKI", "Topic 2: Data Structures & Algorithms",
+    "Topic 3: Operating Systems", "Topic 4: Database Management Systems",
+    "Topic 5: Computer Networks", "Topic 6: Distributed Consensus",
+    "Topic 7: Computer Architecture", "Topic 8: Software Engineering",
+    "Topic 9: AI & Leak Forensics", "Topic 10: Discrete Mathematics"
+  ];
+  const CURATED = [
+    "MVJCE Bengaluru Centre-001", "RVCE Mysore Road Centre-002", "BMSCE Bull Temple Centre-003",
+    "PESU Ring Road Centre-004", "MSRIT Mathikere Centre-005", "NITK Surathkal Centre-006",
+    "DSCE Kumaraswamy Centre-007", "SJCE Mysuru Centre-008", "NIE Mysuru South Centre-009",
+    "BVBCET Hubballi Centre-010", "KLE Tech Belagavi Centre-011", "MIT Manipal Coastal Centre-012"
+  ];
+  const REGIONAL_CITIES = [
+    "Bengaluru", "Mysuru", "Mangaluru", "Hubballi", "Belagavi",
+    "Chennai", "Hyderabad", "Mumbai", "Pune", "New Delhi",
+    "Kolkata", "Ahmedabad", "Jaipur", "Kochi", "Coimbatore",
+    "Thiruvananthapuram", "Visakhapatnam", "Bhopal", "Lucknow", "Chandigarh"
+  ];
+  const REGIONAL_INSTS = [
+    "Institute of Technology", "College of Engineering", "National Assessment Hub",
+    "Science & Tech Campus", "University Exam Hall", "Polytechnic Testing Centre",
+    "Autonomous Engineering Block", "Regional Technical Academy"
+  ];
+  const CONCEPTS = [
+    ["AES-256-GCM nonce integrity", "Shamir secret sharing quorum", "SHA-256 Merkle tree root"],
+    ["Red-Black tree height invariant", "Kruskal minimum spanning tree", "Dynamic programming knapsack"],
+    ["Preemptive MLFQ scheduling", "Belady optimal page replacement", "Banker deadlock avoidance"],
+    ["BCNF schema normalization", "B+ tree leaf range scan", "MVCC snapshot serializability"],
+    ["TCP congestion window cwnd", "CIDR subnet mask allocation", "BGP route hijack mitigation"],
+    ["Raft leader election term", "Lamport vector clock order", "Byzantine 3f+1 fault quorum"],
+    ["5-stage RISC hazard forwarding", "MESI cache coherence protocol", "Hardware TPM attestation"],
+    ["Cyclomatic complexity bound", "Immutable append-only audit", "Circuit breaker fault gate"],
+    ["Bayesian leak attribution", "SequenceMatcher paraphrase hit", "Collusion intersection test"],
+    ["Planar graph chromatic bound", "Extended Euclidean modular inv", "Surjective mapping count"]
+  ];
+  const SCENARIOS = [
+    "high-throughput cluster", "air-gapped exam vault", "zero-trust campus LAN",
+    "multi-region replica", "low-bandwidth edge node", "hardware security module",
+    "Byzantine relay mesh", "encrypted cold archive", "real-time audit stream",
+    "federated identity gateway"
+  ];
+  const METRICS = [
+    "tail latency", "collision resistance", "memory footprint", "throughput ceiling",
+    "recovery RTO", "entropy margin", "packet drop rate", "key rotation cost",
+    "consensus finality", "verification overhead"
+  ];
+  const TRUSTEES = ["Gagan", "Aditya", "Rizwan", "Hemanth"];
+  const MEMBER_PASSWORDS = new Set(["ck7007", "ks9009", "ui1080"]);
+
+  function mulberry32(seed) {
+    return function() {
+      let t = seed += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function fastHash(str) {
+    let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193);
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b);
+    }
+    return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).toUpperCase();
+  }
+  function diffTier(d) { return d < -0.5 ? 'Easy' : (d <= 0.5 ? 'Medium' : 'Hard'); }
+  function normalize(txt) { return (txt || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function tokenSim(a, b) {
+    const sa = new Set(a.split(' ').filter(w => w.length > 2));
+    const sb = new Set(b.split(' ').filter(w => w.length > 2));
+    if (!sa.size || !sb.size) return 0;
+    let inter = 0;
+    sa.forEach(w => { if (sb.has(w)) inter++; });
+    return (2 * inter) / (sa.size + sb.size);
+  }
+  function buildSvgQr(seedText, locked) {
+    if (locked) {
+      return '<svg viewBox="0 0 88 88" width="88" height="88" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;"><text x="44" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#94A3B8">LOCKED</text></svg>';
+    }
+    let seed = 0;
+    for (let i = 0; i < seedText.length; i++) seed = (seed * 33 + seedText.charCodeAt(i)) >>> 0;
+    const rng = mulberry32(seed), n = 13, sz = 88 / n;
+    let rects = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const corner = (r < 3 && c < 3) || (r < 3 && c >= n - 3) || (r >= n - 3 && c < 3);
+        if (corner || rng() > 0.48) rects += `<rect x="${(c*sz).toFixed(1)}" y="${(r*sz).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="#0F4CFE"/>`;
+      }
+    }
+    return `<svg viewBox="0 0 88 88" width="88" height="88" style="background:#fff;border:1px solid #D6E4FF;border-radius:10px;">${rects}</svg>`;
+  }
+  function getIstDate(ms = Date.now()) {
+    const d = new Date(ms);
+    return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 5.5 * 3600000);
+  }
+  function fmtIstTime(ms) {
+    const d = getIstDate(ms);
+    let h = d.getHours();
+    const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${ap} IST`;
+  }
+  function fmtIstClock(ms) {
+    const d = getIstDate(ms);
+    let h = d.getHours();
+    const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')} ${ap} IST`;
+  }
+  function getIstVariants() {
+    const out = [];
+    for (const delta of [0, -1, 1]) {
+      const t = getIstDate(Date.now() + delta * 60000);
+      const h24 = String(t.getHours()).padStart(2, '0');
+      const h12raw = String(t.getHours() % 12 || 12);
+      const h12 = h12raw.padStart(2, '0');
+      const m = String(t.getMinutes()).padStart(2, '0');
+      out.push(h12raw+m, `${h12raw}:${m}`, h12+m, `${h12}:${m}`, h24+m, `${h24}:${m}`);
+    }
+    return out;
+  }
+  function validateTrusteePw(name, pw) {
+    const matched = TRUSTEES.find(t => t.toLowerCase() === (name || '').trim().toLowerCase());
+    if (!matched) return false;
+    const clean = (pw || '').trim().replace(/\s+/g, '').toLowerCase();
+    return getIstVariants().some(v => clean === matched.toLowerCase() + v);
+  }
+
+  let questions = [], qMap = new Map(), normBank = [], topicSorted = [];
+  let centres = [], centreMap = new Map();
+  let quorum = new Set();
+  let auditLog = [], dispatchLog = [], sandboxHistory = [];
+  let adminFails = {};
+  let studentSessions = {};
+  let monitorCfg = {
+    url: "https://github.com/Hemanth54721/-scramblesquad.git",
+    startMs: Date.now() - 10 * 60000,
+    unlockedCenter: null
+  };
+
+  function buildBank() {
+    questions = []; qMap = new Map(); normBank = []; topicSorted = [];
+    const rng = mulberry32(42);
+    const ansChars = ['A', 'B', 'C', 'D'];
+    for (let tIdx = 0; tIdx < 10; tIdx++) {
+      const topic = TOPICS[tIdx], concepts = CONCEPTS[tIdx];
+      const bucket = [];
+      for (let i = 0; i < 300; i++) {
+        const num = tIdx * 300 + i + 1;
+        const id = 'Q' + String(num).padStart(4, '0');
+        const setter = 'SETTER-' + String(((num - 1) % 40) + 1).padStart(2, '0');
+        const difficulty = Number((-1.5 + 3.0 * ((i % 100) / 99.0)).toFixed(3));
+        const concept = concepts[i % 3];
+        const param = 16 + ((num * 17 + tIdx * 13) % 400);
+        const tier = diffTier(difficulty);
+        const sc = SCENARIOS[Math.floor(i / 3) % SCENARIOS.length];
+        const mt = METRICS[Math.floor(i / 30) % METRICS.length];
+        const question = `${topic} [${tier}]: In a ${sc}, evaluate ${mt} of ${concept} at scale factor ${param} for case #${i + 1} (Ref ${id}).`;
+        const q = {
+          id, topicIndex: tIdx, topic, setter, difficulty, tier, question,
+          a: `Option A: Deterministic bound O(log ${param}) for ${concept}`,
+          b: `Option B: Quorum invariant across ${(param % 19) + 3} active partitions`,
+          c: `Option C: Verified state threshold ${(param % 29) + 5} units`,
+          d: `Option D: Zero-exposure proof with variance ${Math.abs(difficulty).toFixed(2)}`,
+          answer: ansChars[Math.floor(rng() * 4)],
+          status: 'ACTIVE'
+        };
+        questions.push(q); qMap.set(id, q); normBank.push([id, normalize(question)]); bucket.push(q);
+      }
+      bucket.sort((a, b) => a.difficulty - b.difficulty);
+      topicSorted.push(bucket);
+    }
+  }
+
+  function genOnePaper(centreCode, version, excludedSet = null) {
+    let seed = 0;
+    const s = `${centreCode}|V${version}|GP2026`;
+    for (let i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
+    const rng = mulberry32(seed);
+    const selected = [];
+    const setterCnt = {};
+    for (let t = 0; t < 10; t++) {
+      const src = topicSorted[t];
+      const avail = excludedSet
+        ? src.filter(q => q.status === 'ACTIVE' && !excludedSet.has(q.id))
+        : src.filter(q => q.status === 'ACTIVE');
+      const n = avail.length;
+      const chosenIds = new Set();
+      for (let b = 0; b < 9; b++) {
+        const lo = Math.floor((b * n) / 9), hi = Math.floor(((b + 1) * n) / 9);
+        const span = Math.max(1, hi - lo);
+        const startOffset = Math.floor(rng() * span);
+        let pick = null;
+        for (let k = 0; k < span; k++) {
+          const cand = avail[lo + ((startOffset + k) % span)];
+          if ((setterCnt[cand.setter] || 0) < 6 && !chosenIds.has(cand.id)) { pick = cand; break; }
+        }
+        if (!pick) pick = avail.find(q => (setterCnt[q.setter] || 0) < 6 && !chosenIds.has(q.id));
+        if (pick) { selected.push(pick.id); chosenIds.add(pick.id); setterCnt[pick.setter] = (setterCnt[pick.setter] || 0) + 1; }
+      }
+    }
+    for (let i = selected.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [selected[i], selected[j]] = [selected[j], selected[i]]; }
+    const avgDifficulty = Number((selected.reduce((acc, id) => acc + qMap.get(id).difficulty, 0) / selected.length).toFixed(3));
+    const pid = `PAPER-${fastHash(centreCode + '|V' + version).slice(0, 8)}${version > 1 ? '-V' + version : ''}`;
+    const commitHash = '0x' + fastHash(`${pid}|${centreCode}|${selected.slice().sort().join(',')}`);
+    return { paperId: pid, version, questionIds: selected, avgDifficulty, commitHash };
+  }
+
+  function getCentreName(i) {
+    if (i <= CURATED.length) return CURATED[i - 1];
+    const city = REGIONAL_CITIES[(i - 1) % REGIONAL_CITIES.length];
+    const inst = REGIONAL_INSTS[(i - 1) % REGIONAL_INSTS.length];
+    const zone = ["North", "South", "East", "West", "Central"][i % 5];
+    return `${city} ${zone} ${inst} #${String(i).padStart(3, '0')}`;
+  }
+
+  function initCentres() {
+    centres = []; centreMap = new Map(); quorum.clear(); auditLog = []; dispatchLog = []; sandboxHistory = [];
+    const now = Date.now();
+    for (let i = 1; i <= 500; i++) {
+      const centre = 'CENTRE-' + String(i).padStart(3, '0');
+      const centreName = getCentreName(i);
+      const offline = (i % 5 === 0);
+      const releaseMs = i === 2 ? now + 15 * 60000 : (i === 3 ? now - 240 * 60000 : now - 2 * 60000);
+      const paper = genOnePaper(centre, 1);
+      const obj = {
+        centre, centreName, offline, releaseMs, status: 'LOCKED', rescheduleNote: '',
+        ...paper
+      };
+      centres.push(obj); centreMap.set(centre, obj);
+    }
+  }
+
+  function winState(c) {
+    const now = Date.now(), start = c.releaseMs, end = start + 3 * 3600000;
+    const state = now < start ? 'PRE' : (now <= end ? 'ACTIVE' : 'EXPIRED');
+    const remainingMs = state === 'PRE' ? start - now : (state === 'ACTIVE' ? end - now : 0);
+    return { state, remainingMs, startLabel: fmtIstTime(start), endLabel: fmtIstTime(end) };
+  }
+
+  function offlinePacket(c) {
+    const qCnt = quorum.size, ts = Math.floor(Date.now() / 1000);
+    const sig = fastHash(`${c.commitHash}|Q${qCnt}/4|${ts}`);
+    const payload = `GP|${c.centre}|${c.paperId}|V${c.version}|T:${ts}|H:${c.commitHash.slice(2,10)}|S:${sig}`;
+    const bytes = new TextEncoder().encode(payload).length;
+    const quorumMet = qCnt >= 3;
+    return {
+      payload: quorumMet ? payload : 'Requires 3-of-4 Trustee Approval',
+      payloadBytes: bytes, quorumMet, qrSvg: buildSvgQr(payload, !quorumMet)
+    };
+  }
+
+  function reissueCentre(centreCode, leakedQids, sentBy = 'Admin Security Command') {
+    const c = centreMap.get(centreCode);
+    if (!c) return { ok: false, error: `Unknown centre ${centreCode}` };
+    const oldIds = c.questionIds.slice();
+    const oldPid = c.paperId;
+    const toQuar = (leakedQids && leakedQids.length) ? leakedQids : oldIds.slice(0, 8);
+    toQuar.forEach(id => { const q = qMap.get(id); if (q) q.status = 'QUARANTINED'; });
+    const np = genOnePaper(centreCode, c.version + 1, new Set(oldIds));
+    const overlap = oldIds.filter(id => np.questionIds.includes(id)).length;
+    const newStart = Date.now() + 2 * 60000;
+    const sentNow = quorum.size >= 3;
+    c.paperId = np.paperId; c.version = np.version; c.questionIds = np.questionIds;
+    c.avgDifficulty = np.avgDifficulty; c.commitHash = np.commitHash;
+    c.releaseMs = newStart; c.status = sentNow ? 'SENT_TO_CENTRE' : 'ASSIGNED_PENDING_SEND';
+    const w = winState(c);
+    c.rescheduleNote = `COUNTER-LEAK REPLACEMENT ASSIGNED: Old paper (${oldPid}) invalidated and ${toQuar.length} items quarantined. Brand-new equal-difficulty paper (${c.paperId}, 0% overlap, Avg Diff ${c.avgDifficulty}) assigned to ${c.centreName}. Rescheduled 3-hour slot: ${w.startLabel} – ${w.endLabel}.`;
+    const pl = offlinePacket(c);
+    const tsLabel = fmtIstClock(Date.now());
+    auditLog.unshift({
+      timestamp: tsLabel, centre: c.centre, centre_name: c.centreName,
+      old_paper_id: oldPid, new_paper_id: c.paperId, quarantined_count: toQuar.length,
+      new_release_time: `${w.startLabel} (3h)`, payload_bytes: pl.payloadBytes
+    });
+    if (sentNow) {
+      dispatchLog.unshift({
+        timestamp: tsLabel, centre: c.centre, centre_name: c.centreName,
+        paper_id: c.paperId, version: c.version,
+        channel: c.offline ? 'OFFLINE_QR_200B' : 'ONLINE_ENCRYPTED',
+        action_type: 'COUNTER_LEAK_REISSUE_SEND', sent_by: sentBy, payload_bytes: pl.payloadBytes
+      });
+    }
+    return {
+      ok: true, centre: c.centre, centreName: c.centreName, oldPaperId: oldPid, newPaperId: c.paperId,
+      version: c.version, status: c.status, sentNow, quorumCount: quorum.size,
+      avgDifficulty: c.avgDifficulty, overlap, quarantinedCount: toQuar.length,
+      newSlotLabel: `${w.startLabel} – ${w.endLabel}`, ...pl
+    };
+  }
+
+  buildBank();
+  initCentres();
+
+  async function handle(url, method = 'GET', body = {}) {
+    const u = new URL(url, 'http://localhost');
+    const path = u.pathname, qs = u.searchParams;
+
+    if (method === 'GET') {
+      if (path === '/api/state') {
+        const activeBank = questions.filter(q => q.status === 'ACTIVE').length;
+        const sentCnt = centres.filter(c => c.status === 'SENT_TO_CENTRE').length;
+        return {
+          ok: true, activeBank, quarantinedBank: 3000 - activeBank, sentCentresCount: sentCnt,
+          reissuedCount: auditLog.length,
+          trustees: TRUSTEES.map(t => ({ name: t, approved: quorum.has(t) })),
+          quorumCount: quorum.size, auditLog: auditLog.slice(0, 30), dispatchLog: dispatchLog.slice(0, 30),
+          sandboxHistory: sandboxHistory.slice(0, 15),
+          dropdownCentres: centres.map(c => ({ centre: c.centre, centreName: c.centreName, offline: c.offline }))
+        };
+      }
+      if (path === '/api/scheduler') {
+        const c = centreMap.get(qs.get('centre') || 'CENTRE-001') || centres[0];
+        return {
+          ok: true, centre: c.centre, centreName: c.centreName, offline: c.offline,
+          paperId: c.paperId, version: c.version, paperStatus: c.status,
+          avgDifficulty: c.avgDifficulty, commitHash: c.commitHash,
+          window: winState(c), ...offlinePacket(c)
+        };
+      }
+      if (path === '/api/registry') {
+        const q = (qs.get('q') || '').trim().toLowerCase();
+        const flt = qs.get('filter') || 'all';
+        let page = Math.max(1, parseInt(qs.get('page') || '1', 10) || 1);
+        const perPage = Math.max(1, Math.min(500, parseInt(qs.get('per_page') || '50', 10) || 50));
+
+        const counts = {
+          all: centres.length,
+          online: centres.filter(r => !r.offline).length,
+          offline: centres.filter(r => r.offline).length,
+          sent: centres.filter(r => r.status === 'SENT_TO_CENTRE').length,
+          reissued: centres.filter(r => r.version > 1).length,
+          locked: centres.filter(r => r.status !== 'SENT_TO_CENTRE').length
+        };
+
+        const filtered = centres.filter(c => {
+          if (flt === 'online' && c.offline) return false;
+          if (flt === 'offline' && !c.offline) return false;
+          if (flt === 'sent' && c.status !== 'SENT_TO_CENTRE') return false;
+          if (flt === 'reissued' && c.version <= 1) return false;
+          if (flt === 'locked' && c.status === 'SENT_TO_CENTRE') return false;
+          if (q && !c.centre.toLowerCase().includes(q) && !c.centreName.toLowerCase().includes(q) && !c.paperId.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const totalMatched = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalMatched / perPage));
+        page = Math.min(page, totalPages);
+        const startI = (page - 1) * perPage;
+        const pageRows = filtered.slice(startI, startI + perPage).map(c => {
+          const w = winState(c);
+          return {
+            centre: c.centre, centreName: c.centreName, offline: c.offline,
+            paperId: c.paperId, version: c.version, paperStatus: c.status,
+            avgDifficulty: c.avgDifficulty, commitHash: c.commitHash,
+            slotLabel: `${w.startLabel} – ${w.endLabel}`, windowState: w.state
+          };
+        });
+        return { ok: true, centres: pageRows, page, perPage, totalMatched, totalPages, counts };
+      }
+      if (path === '/api/paper') {
+        const c = centreMap.get(qs.get('centre') || 'CENTRE-001');
+        if (!c) return { ok: false, error: 'Not found' };
+        return {
+          ok: true, centre: c.centre, centreName: c.centreName, paperId: c.paperId,
+          version: c.version, status: c.status, avgDifficulty: c.avgDifficulty, commitHash: c.commitHash,
+          questions: c.questionIds.map(id => qMap.get(id))
+        };
+      }
+      if (path === '/api/leak/demo') {
+        const sc = qs.get('scenario') || 'partial';
+        if (sc === 'partial') {
+          const c = centreMap.get('CENTRE-001');
+          return { ok: true, scenario: sc, text: c.questionIds.slice(0, 8).map((id, i) => `${i+1}. ${qMap.get(id).question}`).join('\n') };
+        }
+        if (sc === 'paraphrased') {
+          const c = centreMap.get('CENTRE-005');
+          return { ok: true, scenario: sc, text: c.questionIds.slice(0, 8).map((id, i) => `${i+1}. ${qMap.get(id).question.replace(/\(Ref Q\d{4}\)/, '(captured copy)')}`).join('\n') };
+        }
+        if (sc === 'collusion') {
+          const q1 = centreMap.get('CENTRE-002').questionIds.slice(0, 5);
+          const q2 = centreMap.get('CENTRE-003').questionIds.slice(0, 5);
+          return { ok: true, scenario: sc, text: [...q1, ...q2].map((id, i) => `${i+1}. ${qMap.get(id).question}`).join('\n') };
+        }
+        return { ok: true, scenario: 'hoax', text: "1. What is the fictional capital of Neptune in year 3099?\n2. Explain underwater volcano baking with imaginary banana trees.\n3. Calculate the color weight of musical rainbows in empty space." };
+      }
+      if (path === '/api/portal/monitor') {
+        const now = Date.now(), close = monitorCfg.startMs + 3 * 3600000;
+        const state = now < monitorCfg.startMs ? 'NOT_OPEN_YET' : (now > close ? 'CLOSED' : 'OPEN');
+        const ist = getIstDate(monitorCfg.startMs);
+        const startInput = `${ist.getFullYear()}-${String(ist.getMonth()+1).padStart(2,'0')}-${String(ist.getDate()).padStart(2,'0')}T${String(ist.getHours()).padStart(2,'0')}:${String(ist.getMinutes()).padStart(2,'0')}`;
+        const statusLine = state === 'OPEN'
+          ? `[${fmtIstClock(now)}] Open | Portal Active (${monitorCfg.url})`
+          : (state === 'NOT_OPEN_YET' ? `[${fmtIstClock(now)}] Not open yet (opens at ${fmtIstTime(monitorCfg.startMs)})` : `[${fmtIstClock(now)}] Closed after 3-hour duration`);
+        return { ok: true, state, url: monitorCfg.url, startInput, statusLine, unlockedCenter: monitorCfg.unlockedCenter };
+      }
+      if (path === '/api/student/state') {
+        const sess = studentSessions[qs.get('token')];
+        if (!sess) return { ok: false, error: 'Invalid session' };
+        const c = centreMap.get(sess.centre);
+        const w = winState(c);
+        const unlocked = quorum.size >= 3 && c.status === 'SENT_TO_CENTRE' && w.state === 'ACTIVE' && !sess.submitted;
+        return {
+          ok: true, name: sess.name, centre: c.centre, centreName: c.centreName,
+          paperId: c.paperId, version: c.version, paperStatus: c.status, avgDifficulty: c.avgDifficulty,
+          rescheduleNote: c.rescheduleNote, quorumCount: quorum.size, window: w,
+          submitted: sess.submitted, submitSummary: sess.submitSummary, answers: sess.answers,
+          questions: unlocked ? c.questionIds.map(id => qMap.get(id)) : null
+        };
+      }
+    }
+
+    if (method === 'POST') {
+      if (path === '/api/admin/login') {
+        const matched = TRUSTEES.find(t => t.toLowerCase() === (body.name || '').trim().toLowerCase());
+        const key = matched || 'unknown';
+        if ((adminFails[key] || 0) >= 3) return { ok: false, error: 'Too many failed attempts (3/3). Access denied.' };
+        if (!matched || !validateTrusteePw(matched, body.password)) {
+          adminFails[key] = (adminFails[key] || 0) + 1;
+          return { ok: false, error: `Invalid name or IST password (e.g. ${matched||'Aditya'}${currentISTCode()}). Attempts left: ${Math.max(0, 3 - adminFails[key])}` };
+        }
+        adminFails[key] = 0;
+        return { ok: true, token: fastHash(matched + Date.now()), name: matched };
+      }
+      if (path === '/api/centre/member_login') {
+        const cn = (body.center || '').trim().toUpperCase();
+        const pws = [(body.pw1||'').trim(), (body.pw2||'').trim(), (body.pw3||'').trim()];
+        if (!cn || pws.some(p => !p)) return { ok: false, error: 'Enter centre name and all 3 member passcodes.' };
+        if (new Set(pws).size < 3) return { ok: false, error: 'Access Denied: 3 distinct member passwords required.' };
+        if (pws.every(p => MEMBER_PASSWORDS.has(p))) {
+          monitorCfg.unlockedCenter = cn;
+          return { ok: true, centerName: cn, message: `WELCOME TO ${cn} LOGIN PORTAL — 3/3 Member Passwords Verified!` };
+        }
+        return { ok: false, error: 'Access Denied: One or more member passwords are incorrect.' };
+      }
+      if (path === '/api/portal/monitor_config') {
+        if (body.url) monitorCfg.url = body.url.trim();
+        if (body.startInput) {
+          const parsed = new Date(body.startInput + '+05:30').getTime();
+          if (!isNaN(parsed)) monitorCfg.startMs = parsed;
+        }
+        return handle('/api/portal/monitor', 'GET');
+      }
+      if (path === '/api/admin/rebuild') {
+        buildBank(); initCentres();
+        return { ok: true, message: 'Rebuilt 3,000 questions & 500 equal-difficulty papers!' };
+      }
+      if (path === '/api/trustee/authorize') {
+        if (!validateTrusteePw(body.name, body.password)) return { ok: false, error: `Invalid IST password for ${body.name}.` };
+        quorum.add(body.name);
+        return { ok: true, message: `${body.name} authorized paper release!` };
+      }
+      if (path === '/api/trustee/revoke') {
+        quorum.delete(body.name);
+        if (quorum.size < 3) centres.forEach(c => { if (c.status === 'SENT_TO_CENTRE') c.status = 'LOCKED'; });
+        return { ok: true };
+      }
+      if (path === '/api/trustee/quick3') {
+        TRUSTEES.slice(0, 3).forEach(t => quorum.add(t));
+        return { ok: true, message: '3 of 4 Trustees (Gagan, Aditya, Rizwan) authorized! Ready to Assign & Send Papers.' };
+      }
+      if (path === '/api/paper/dispatch') {
+        if (quorum.size < 3) return { ok: false, error: 'Requires at least 3 of 4 Trustee approvals!' };
+        centres.forEach(c => c.status = 'SENT_TO_CENTRE');
+        dispatchLog.unshift({
+          timestamp: fmtIstClock(Date.now()), centre: 'ALL-500',
+          centre_name: 'All 500 Examination Centres (400 Online + 100 Offline)',
+          paper_id: 'BULK-500-SETS', version: 1, channel: 'HYBRID_ONLINE+QR',
+          action_type: 'BULK_DISPATCH_500', sent_by: body.sentBy || 'Trustee Quorum', payload_bytes: 77
+        });
+        return { ok: true, message: 'All 500 Examination Centre papers officially assigned & sent!' };
+      }
+      if (path === '/api/admin/assign_send') {
+        if (quorum.size < 3) return { ok: false, error: `SEND BLOCKED: Requires at least 3/4 Trustee approvals (currently ${quorum.size}/4).` };
+        const c = centreMap.get(body.centre || 'CENTRE-001');
+        if (!c) return { ok: false, error: 'Centre not found.' };
+        let overlap = 0;
+        if (body.generateFresh) {
+          const oldIds = c.questionIds.slice();
+          const np = genOnePaper(c.centre, c.version + 1, new Set(oldIds));
+          overlap = oldIds.filter(id => np.questionIds.includes(id)).length;
+          c.paperId = np.paperId; c.version = np.version; c.questionIds = np.questionIds;
+          c.avgDifficulty = np.avgDifficulty; c.commitHash = np.commitHash;
+        }
+        if (body.offsetMinutes !== null && body.offsetMinutes !== undefined) {
+          c.releaseMs = Date.now() + Number(body.offsetMinutes) * 60000;
+        }
+        c.status = 'SENT_TO_CENTRE';
+        const w = winState(c);
+        if (body.generateFresh) {
+          c.rescheduleNote = `ADMIN ASSIGNED & SENT NEW PAPER: ${c.paperId} (V${c.version}, 0% overlap, Avg Diff ${c.avgDifficulty}) dispatched by ${body.sentBy || 'Admin'}. Allotted 3-hour slot: ${w.startLabel} – ${w.endLabel}.`;
+        }
+        const pl = offlinePacket(c);
+        const channel = c.offline ? 'OFFLINE_QR_200B' : 'ONLINE_ENCRYPTED';
+        dispatchLog.unshift({
+          timestamp: fmtIstClock(Date.now()), centre: c.centre, centre_name: c.centreName,
+          paper_id: c.paperId, version: c.version, channel,
+          action_type: body.actionType || 'ASSIGN_AND_SEND', sent_by: body.sentBy || 'Admin Trustee', payload_bytes: pl.payloadBytes
+        });
+        return {
+          ok: true, centre: c.centre, centreName: c.centreName, paperId: c.paperId, version: c.version,
+          avgDifficulty: c.avgDifficulty, overlap, channel, status: c.status,
+          slotLabel: `${w.startLabel} – ${w.endLabel}`, ...pl,
+          message: `Paper ${c.paperId} (V${c.version}) assigned & sent to ${c.centreName} via ${channel}!`
+        };
+      }
+      if (path === '/api/schedule/preset') {
+        const c = centreMap.get(body.centre || 'CENTRE-001');
+        if (c) c.releaseMs = Date.now() + Number(body.offsetMinutes || 0) * 60000;
+        return { ok: true, message: `Updated 3-hour slot for ${body.centre}!` };
+      }
+      if (path === '/api/paper/download_txt') {
+        if (quorum.size < 3) return { ok: false, error: 'Waiting for 3 of 4 trustee approvals!' };
+        const c = centreMap.get(body.centre || 'CENTRE-001');
+        const w = winState(c);
+        if (w.state === 'PRE') return { ok: false, error: 'Paper cannot be released before scheduled allotted time!' };
+        if (w.state === 'EXPIRED') return { ok: false, error: '3-hour examination window has expired!' };
+        c.status = 'SENT_TO_CENTRE';
+        const lines = [
+          'AUTHORIZED EXAMINATION PAPER — EXAM CONTROL PANEL',
+          `CENTRE: ${c.centre} (${c.centreName})`, `PAPER ID: ${c.paperId} (V${c.version})`,
+          '='.repeat(60)
+        ];
+        c.questionIds.forEach((id, idx) => {
+          const q = qMap.get(id);
+          lines.push(`\n${idx+1}. [${q.id}] ${q.question}\nA. ${q.a}\nB. ${q.b}\nC. ${q.c}\nD. ${q.d}`);
+        });
+        return { ok: true, filename: `papers/${c.centre}_${c.paperId}.txt`, paperId: c.paperId, content: lines.join('\n') };
+      }
+      if (path === '/api/leak/detect') {
+        const raw = (body.text || '').trim();
+        if (!raw) return { ok: false, error: 'Paste leaked text or upload a .txt file.' };
+        const matched = new Set();
+        (raw.match(/\bQ\d{4}\b/gi) || []).forEach(id => { const u = id.toUpperCase(); if (qMap.has(u)) matched.add(u); });
+        const lines = raw.split(/\r?\n/).map(l => normalize(l).replace(/^\d+\s+/, '')).filter(l => l.length > 15);
+        if (lines.length && matched.size < lines.length) {
+          for (const ln of lines) {
+            let bestId = null, bestS = 0;
+            for (const [qid, normQ] of normBank) {
+              const s = tokenSim(normQ, ln);
+              if (s > bestS) { bestS = s; bestId = qid; }
+            }
+            if (bestId && bestS >= 0.72) matched.add(bestId);
+          }
+        }
+        if (matched.size === 0) {
+          return { ok: true, isHoax: true, matchedCount: 0, matchedQids: [], candidates: [], warning: '0 matching questions found. Fabricated hoax — hold paper replacement.' };
+        }
+        const mArr = Array.from(matched);
+        const candidates = centres.map(c => {
+          const pSet = new Set(c.questionIds);
+          const score = mArr.filter(id => pSet.has(id)).length;
+          return score > 0 ? { paperId: c.paperId, centre: c.centre, centreName: c.centreName, offline: c.offline, version: c.version, score, coveragePct: Number(((score / mArr.length) * 100).toFixed(1)) } : null;
+        }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 10);
+        const isCollusion = candidates.length >= 2 && candidates[0].coveragePct < 85 && candidates[1].score >= Math.max(2, Math.floor(candidates[0].score * 0.5));
+        const conf = isCollusion ? 91.5 : Math.min(99.4, Number((74 + (candidates[0].score / mArr.length) * 24).toFixed(1)));
+        return {
+          ok: true, isHoax: false, isCollusion, matchedCount: mArr.length, matchedQids: mArr,
+          confidence: conf, uncertainty: isCollusion ? '±6.4% (Collusion)' : '±0.8% (Low)',
+          candidates, warning: 'WARNING: Evidence-based candidate origins ranked across all 500 examination centres.'
+        };
+      }
+      if (path === '/api/leak/reissue') {
+        return reissueCentre(body.centre || 'CENTRE-001', body.qids, body.sentBy || 'Admin Counter-Leak');
+      }
+      if (path === '/api/sandbox/trace_and_reissue') {
+        const sbxId = 'SBX-' + fastHash(String(Date.now()) + Math.random()).slice(0, 8);
+        const sbxPath = `sandbox_runs/${sbxId}`;
+        const numQ = Math.max(1, Math.min(90, Number(body.numQuestions || 10)));
+        const mode = body.mode || 'exact';
+        const logs = [
+          `[${fmtIstClock(Date.now())}] INIT isolated sandbox workspace -> ${sbxPath}`,
+          '[SANDBOX] Loaded read-only snapshot of 3,000 questions & 500 active centre papers...'
+        ];
+        const q2c = new Map();
+        centres.forEach(c => c.questionIds.forEach(qid => { if (!q2c.has(qid)) q2c.set(qid, new Set()); q2c.get(qid).add(c.centre); }));
+
+        let blindMode = false, groundTruth = null, leakedQs = [];
+        if (body.customText && body.customText.trim()) {
+          leakedQs = body.customText.trim().split(/\r?\n/).map(s => s.trim()).filter(s => s.length > 4);
+          logs.push(`[SANDBOX] Staged ${leakedQs.length} custom leaked lines into leaked_input.json`);
+        } else {
+          let chosen;
+          if (!body.sourceCentre || body.sourceCentre.toUpperCase() === 'RANDOM') {
+            blindMode = true;
+            chosen = centres[Math.floor(Math.random() * centres.length)];
+            logs.push(`[SANDBOX] Blind mode ON -> Hidden leaked centre staged (${numQ} Qs, mode=${mode})`);
+          } else {
+            chosen = centreMap.get(body.sourceCentre.toUpperCase()) || centres[0];
+            logs.push(`[SANDBOX] Staged ${numQ} leaked questions from ${chosen.centre} (mode=${mode})`);
+          }
+          groundTruth = chosen.centre;
+          leakedQs = chosen.questionIds.slice(0, numQ).map((qid, i) => {
+            const orig = qMap.get(qid).question;
+            return `${i+1}. ${mode === 'paraphrased' ? orig.replace(/\(Ref Q\d{4}\)/, '(sandbox photo leak)') : orig}`;
+          });
+        }
+
+        const cumHits = {};
+        let exactInter = new Set(centres.map(c => c.centre));
+        const matchedQids = [], matchedSet = new Set(), steps = [];
+        let isolatedAt = null;
+
+        leakedQs.forEach((rawQ, idx) => {
+          const step = idx + 1;
+          const m = rawQ.match(/\bQ\d{4}\b/i);
+          let mqid = null, method = 'UNMATCHED', sim = 0;
+          if (m && qMap.has(m[0].toUpperCase())) {
+            mqid = m[0].toUpperCase(); method = 'EXACT_QID'; sim = 1.0;
+          } else {
+            const cl = normalize(rawQ).replace(/^\d+\s+/, '');
+            if (cl.length >= 10) {
+              let bestId = null, bestS = 0;
+              for (const [qid, nq] of normBank) {
+                const s = tokenSim(nq, cl);
+                if (s > bestS) { bestS = s; bestId = qid; }
+              }
+              if (bestId && bestS >= 0.72) { mqid = bestId; method = 'SEQUENCE_MATCHER'; sim = Number(bestS.toFixed(3)); }
+            }
+          }
+          let hitsSet = new Set();
+          if (mqid) {
+            if (!matchedSet.has(mqid)) { matchedSet.add(mqid); matchedQids.push(mqid); }
+            hitsSet = q2c.get(mqid) || new Set();
+            hitsSet.forEach(cid => { cumHits[cid] = (cumHits[cid] || 0) + 1; });
+            if (hitsSet.size) {
+              const nextInter = new Set([...exactInter].filter(x => hitsSet.has(x)));
+              if (nextInter.size) exactInter = nextInter;
+              if (isolatedAt === null && exactInter.size === 1) isolatedAt = step;
+            }
+          }
+          let topCid = null, topHits = 0;
+          for (const [cid, cnt] of Object.entries(cumHits)) { if (cnt > topHits) { topHits = cnt; topCid = cid; } }
+          const st = !mqid ? 'UNMATCHED' : (exactInter.size === 1 ? 'ISOLATED_EXACT' : 'NARROWING');
+          logs.push(`  [ITER Q#${String(step).padStart(2,'0')}] ${mqid||'NO_MATCH'} (${method}, sim=${sim}) -> ${hitsSet.size}/500 centres | Narrowed: ${matchedQids.length?exactInter.size:500} | Lead: ${topCid||'NONE'} [${st}]`);
+          steps.push({
+            step, leakedSnippet: rawQ.slice(0, 110) + (rawQ.length > 110 ? '...' : ''),
+            matchedQid: mqid || 'NO_MATCH', matchMethod: method, similarity: sim,
+            centresWithQuestion: hitsSet.size, remainingExactCentres: matchedQids.length ? exactInter.size : 500,
+            topSuspectCentre: topCid || '—', topSuspectName: topCid ? centreMap.get(topCid).centreName : 'None',
+            topSuspectHits: topHits, status: st
+          });
+        });
+
+        if (!matchedQids.length) {
+          logs.push('[VERDICT] 0 bank matches -> FABRICATED HOAX. No centre paper replaced.');
+          return { ok: true, sandboxId: sbxId, sandboxPath: sbxPath, isHoax: true, totalIterated: leakedQs.length, matchedCount: 0, iterationSteps: steps, consoleLogs: logs, message: '0 questions matched in bank. Hoax rejected.' };
+        }
+        const ranked = Object.entries(cumHits).sort((a, b) => b[1] - a[1]);
+        const topCid = ranked[0][0], topInfo = centreMap.get(topCid);
+        const oldPid = topInfo.paperId;
+        const conf = Math.min(99.6, Number((74 + (ranked[0][1] / matchedQids.length) * 24).toFixed(1)));
+        logs.push(`[VERDICT] LEAKED CENTRE PINPOINTED -> ${topInfo.centreName} (${topCid}) | Old Paper: ${oldPid} | Confidence: ${conf}%`);
+
+        let npRes = null;
+        if (body.autoReissue !== false) {
+          npRes = reissueCentre(topCid, matchedQids, body.sentBy || 'Sandbox Auto-Responder');
+          logs.push(`[COUNTER-LEAK] Quarantined ${npRes.quarantinedCount} Qs -> Assigned NEW Paper ${npRes.newPaperId} (V${npRes.version}, Overlap=0%, Status=${npRes.status}) to ${topCid}!`);
+        }
+        sandboxHistory.unshift({
+          sandboxId: sbxId, time: fmtIstClock(Date.now()), tracedCentre: topCid,
+          tracedCentreName: topInfo.centreName, isolatedAtStep: isolatedAt,
+          totalIterated: leakedQs.length, newPaperId: npRes ? npRes.newPaperId : 'Pending',
+          status: npRes ? npRes.status : 'TRACED_ONLY'
+        });
+        return {
+          ok: true, sandboxId: sbxId, sandboxPath: sbxPath, isHoax: false, mode, blindMode,
+          simulatedGroundTruth: groundTruth, groundTruthVerified: groundTruth ? groundTruth === topCid : null,
+          totalIterated: leakedQs.length, matchedCount: matchedQids.length, matchedQids,
+          isolatedAtStep: isolatedAt, tracedCentre: topCid, tracedCentreName: topInfo.centreName,
+          tracedOldPaperId: oldPid, tracedOffline: topInfo.offline, confidence: conf,
+          iterationSteps: steps, consoleLogs: logs, autoReissued: !!(npRes && npRes.ok), newPaperResult: npRes
+        };
+      }
+      if (path === '/api/student/login') {
+        const name = (body.name || '').trim(), pw = (body.password || '').trim();
+        const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (!name || !(new RegExp(`^${escaped}\\d+$`, 'i')).test(pw)) {
+          return { ok: false, error: `Invalid password. Must be Name + any number (e.g. ${name||'Rahul'}101).` };
+        }
+        const tok = fastHash(name + Date.now() + Math.random());
+        studentSessions[tok] = { name, centre: body.centre || 'CENTRE-001', answers: {}, submitted: false, submitSummary: '' };
+        return { ok: true, token: tok, name };
+      }
+      if (path === '/api/student/answer') {
+        const s = studentSessions[body.token];
+        if (!s || s.submitted) return { ok: false, error: 'Session closed' };
+        s.answers[body.qid] = body.letter;
+        return { ok: true };
+      }
+      if (path === '/api/student/submit') {
+        const s = studentSessions[body.token];
+        if (!s) return { ok: false, error: 'Invalid session' };
+        const c = centreMap.get(s.centre);
+        const score = Object.entries(s.answers).filter(([qid, ans]) => qMap.get(qid)?.answer === ans).length;
+        s.submitted = true;
+        s.submitSummary = `Candidate ${s.name} answered ${Object.keys(s.answers).length}/90 (Score: ${score}/90) for ${c.centreName} (${c.paperId}).`;
+        return { ok: true, submitSummary: s.submitSummary };
+      }
+    }
+    return { ok: false, error: 'Endpoint not found' };
+  }
+
+  return { handle };
+})();
+
+async function api(url, method = 'GET', body = null) {
+  return await STATIC_ENGINE.handle(url, method, body || {});
+}
+
+function showToast(msg, type = 'info') {
+  const wrap = document.getElementById('toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = type === 'success' ? '#059669' : type === 'danger' ? '#EF4444' : '#0F4CFE';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3400);
+}
+
+function currentISTCode() {
+  const now = new Date();
+  const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+  const ist = new Date(utcMs + (5.5 * 3600000));
+  const h12 = ist.getHours() % 12 || 12;
+  const mm = String(ist.getMinutes()).padStart(2, '0');
+  return String(h12) + mm;
+}
+
+function formatHMS(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  return `${String(Math.floor(sec/3600)).padStart(2,'0')}:${String(Math.floor((sec%3600)/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+}
+
+function switchPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+  const nav = document.getElementById('nav-' + name);
+  if (nav) nav.classList.add('active');
+
+  if (name === 'student') {
+    document.getElementById('hdr-brand-title').textContent = 'Examination Portal';
+    document.getElementById('hdr-brand-sub').textContent = 'Candidate Assessment Interface';
+    document.title = 'Examination Portal — Candidate Assessment';
+    if (studentToken) refreshStudentDashboard();
+  } else {
+    document.getElementById('hdr-brand-title').textContent = 'Exam Control Panel';
+    document.getElementById('hdr-brand-sub').textContent = 'GHOST PAPER • 500 Centres';
+    document.title = 'Exam Control Panel | 500 Centres & Traceable Examination Ecosystem';
+  }
+  if (name === 'centres') renderCentresRegistry();
+  if (name === 'dispatch') renderDispatchPreview();
+  if (name === 'security') pingPortalMonitor(false);
+}
+
+/* ===== ADMIN LOGIN ===== */
+function openAdminLoginModal() { updateAdminPwHint(); document.getElementById('admin-login-modal').classList.add('open'); }
+function closeAdminLoginModal() { document.getElementById('admin-login-modal').classList.remove('open'); }
+function updateAdminPwHint() {
+  const n = document.getElementById('admin-login-name')?.value || 'Aditya';
+  const code = currentISTCode();
+  const h = document.getElementById('admin-pw-hint'); if (h) h.textContent = n + code;
+  const ex = document.getElementById('sec-ist-ex'); if (ex) ex.textContent = code;
+}
+async function autoFillAdminLogin() {
+  document.getElementById('admin-login-pw').value = document.getElementById('admin-login-name').value + currentISTCode();
+  await handleAdminLogin();
+}
+async function handleAdminLogin() {
+  const res = await api('/api/admin/login', 'POST', {
+    name: document.getElementById('admin-login-name').value,
+    password: document.getElementById('admin-login-pw').value,
+  });
+  const err = document.getElementById('admin-login-err');
+  if (!res.ok) { err.textContent = res.error; err.style.display = 'block'; return; }
+  err.style.display = 'none'; adminName = res.name;
+  document.getElementById('hdr-admin-name').textContent = adminName;
+  document.getElementById('hdr-avatar').textContent = adminName.slice(0,2).toUpperCase();
+  closeAdminLoginModal(); showToast(`Signed in as Trustee ${adminName}!`, 'success');
+}
+
+/* ===== ALL 500 CENTRES EXPLORER ===== */
+function setCentreFilter(flt) {
+  regFilter = flt; regPage = 1;
+  document.querySelectorAll('#centre-filter-pills button').forEach(b => {
+    const active = b.dataset.flt === flt;
+    b.className = 'pill pill-btn ' + (active ? 'pill-solid-blue' : 'pill-soft-blue');
+  });
+  renderCentresRegistry();
+}
+
+function setCentresViewMode(mode) {
+  centresViewMode = mode;
+  document.getElementById('btn-view-rows').className = 'btn btn-sm ' + (mode === 'rows' ? 'btn-primary' : 'btn-ghost');
+  document.getElementById('btn-view-grid').className = 'btn btn-sm ' + (mode === 'grid' ? 'btn-primary' : 'btn-ghost');
+  renderCentresRegistry();
+}
+
+function goRegPage(p) {
+  regPage = Math.max(1, Math.min(regTotalPages, p));
+  renderCentresRegistry();
+}
+
+async function renderCentresRegistry() {
+  const q = document.getElementById('reg-search')?.value || '';
+  const perPage = Number(document.getElementById('reg-per-page')?.value || 50);
+  const res = await api(`/api/registry?q=${encodeURIComponent(q)}&filter=${encodeURIComponent(regFilter)}&page=${regPage}&per_page=${perPage}`);
+  if (!res.ok) return;
+
+  regPage = res.page;
+  regTotalPages = res.totalPages;
+  const c = res.counts;
+  document.getElementById('fc-all').textContent = c.all;
+  document.getElementById('fc-online').textContent = c.online;
+  document.getElementById('fc-offline').textContent = c.offline;
+  document.getElementById('fc-sent').textContent = c.sent;
+  document.getElementById('fc-reissued').textContent = c.reissued;
+  document.getElementById('fc-locked').textContent = c.locked;
+
+  const startNum = res.totalMatched === 0 ? 0 : (res.page - 1) * res.perPage + 1;
+  const endNum = Math.min(res.totalMatched, res.page * res.perPage);
+  document.getElementById('reg-range-label').textContent = `${startNum}–${endNum} of ${res.totalMatched}`;
+  document.getElementById('reg-summary-txt').textContent = `Displaying ${res.centres.length} centres (${startNum}–${endNum} of ${res.totalMatched} matched out of 500 total)`;
+  document.getElementById('pg-num-pill').textContent = `Page ${res.page} / ${res.totalPages}`;
+  document.getElementById('pg-first').disabled = res.page <= 1;
+  document.getElementById('pg-prev').disabled = res.page <= 1;
+  document.getElementById('pg-next').disabled = res.page >= res.totalPages;
+  document.getElementById('pg-last').disabled = res.page >= res.totalPages;
+
+  const mount = document.getElementById('centres-display-mount');
+  if (res.centres.length === 0) {
+    mount.className = '';
+    mount.style.display = 'block';
+    mount.innerHTML = `<div class="card text-center text-sec text-sm">No examination centres match your search/filter.</div>`;
+    return;
+  }
+
+  if (centresViewMode === 'grid') {
+    mount.className = 'centres-grid-500';
+    mount.style.display = 'grid';
+    mount.innerHTML = res.centres.map(item => `
+      <div class="centre-tile">
+        <div>
+          <div class="flex justify-between items-center gap-2 mb-1">
+            <span class="mono text-xs font-bold text-muted">${item.centre}</span>
+            <span class="pill ${item.offline ? 'pill-soft-amber' : 'pill-soft-green'}" style="padding:2px 8px; font-size:10.5px;">${item.offline ? 'Offline' : 'Online'}</span>
+          </div>
+          <div class="centre-name text-sm" style="line-height:1.3;">${item.centreName}</div>
+          <div class="mono text-xs text-muted mt-2">${item.paperId} (V${item.version}) &bull; Diff ${item.avgDifficulty}</div>
+          <div class="mt-2">
+            <span class="pill ${item.paperStatus==='SENT_TO_CENTRE'?'pill-soft-green':'pill-soft-blue'}" style="padding:2px 8px; font-size:10.5px;">${item.paperStatus}</span>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-soft btn-sm" style="flex:1;" onclick="openPaperModal('${item.centre}')">90 Qs</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="sendPaperDirect('${item.centre}')">Send</button>
+          <button class="btn btn-danger btn-sm" title="Counter Leak & Assign New Paper" onclick="counterLeakCentre('${item.centre}')">&#9889;</button>
+        </div>
+      </div>`).join('');
+  } else {
+    mount.className = '';
+    mount.style.display = 'flex';
+    mount.innerHTML = res.centres.map(item => `
+      <div class="strip-row">
+        <div style="min-width:260px; flex:1.4;">
+          <div class="centre-name" style="font-size:15px;">${item.centreName}</div>
+          <div class="text-xs text-muted mt-1 mono">${item.centre} &bull; ${item.slotLabel} (${item.windowState})</div>
+        </div>
+        <div class="pill-row" style="flex:1;">
+          <span class="pill ${item.offline ? 'pill-soft-amber' : 'pill-soft-green'}">${item.offline ? 'Offline 20%' : 'Online'}</span>
+          <span class="pill ${item.version > 1 ? 'pill-soft-red' : 'pill-soft-blue'} mono">${item.paperId} (V${item.version})</span>
+          <span class="pill ${item.paperStatus==='SENT_TO_CENTRE'?'pill-soft-green':'pill-soft-blue'}">${item.paperStatus}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div>
+            <div class="font-bold mono text-sm">${item.avgDifficulty}</div>
+            <div class="text-xs text-muted">Equal Diff</div>
+          </div>
+          <span class="green-plus-circle">+</span>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-ghost btn-sm" onclick="openPaperModal('${item.centre}')">Inspect 90 Qs</button>
+          <button class="btn btn-danger btn-sm" onclick="counterLeakCentre('${item.centre}')">Counter Leak</button>
+          <button class="btn btn-primary btn-sm" onclick="sendPaperDirect('${item.centre}')">Send Paper</button>
+        </div>
+      </div>`).join('');
+  }
+}
+
+/* ===== SANDBOX & DROPZONE ===== */
+function colorizeLog(line) {
+  if (line.includes('ISOLATED_EXACT') || line.includes('[COUNTER-LEAK]')) return `<div class="c-ok">${line}</div>`;
+  if (line.includes('[VERDICT]')) return `<div class="c-alert">${line}</div>`;
+  if (line.includes('NARROWING')) return `<div class="c-warn">${line}</div>`;
+  return `<div class="c-info">${line}</div>`;
+}
+
+async function runQuickOverviewSandbox() {
+  const con = document.getElementById('ov-sbx-console');
+  const pill = document.getElementById('ov-sbx-pill');
+  pill.className = 'pill pill-soft-amber'; pill.textContent = 'Iterating...';
+  con.innerHTML = '<div class="c-info">[SANDBOX] Staging blind random centre &amp; iterating 10 questions across all 500 centres...</div>';
+
+  const res = await api('/api/sandbox/trace_and_reissue', 'POST', {
+    sourceCentre: 'RANDOM', numQuestions: 10, mode: 'exact', autoReissue: true, sentBy: adminName || 'Overview Sandbox',
+  });
+  if (!res.ok) { showToast(res.error, 'danger'); return; }
+
+  con.innerHTML = '';
+  for (const ln of (res.consoleLogs || [])) {
+    con.innerHTML += colorizeLog(ln); con.scrollTop = con.scrollHeight;
+    await new Promise(r => setTimeout(r, 35));
+  }
+  pill.className = 'pill pill-soft-green'; pill.textContent = `Traced ${res.tracedCentre}`;
+  const np = res.newPaperResult;
+  const rbox = document.getElementById('ov-sbx-result');
+  rbox.style.display = 'block';
+  rbox.innerHTML = `
+    <div style="background:var(--green-soft); border:1.5px solid #A7F3D0; border-radius:12px; padding:13px 16px;" class="flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <div class="text-xs font-bold" style="color:var(--green-dark);">&check; Isolated <span class="centre-name">${res.tracedCentreName} (${res.tracedCentre})</span> at Q#${res.isolatedAtStep}/${res.totalIterated}</div>
+        <div class="text-xs text-sec mt-1">Assigned New Paper <strong class="mono" style="color:var(--blue);">${np.newPaperId}</strong> (0% Overlap, Diff ${np.avgDifficulty}, Status: ${np.status})</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn btn-soft btn-sm" onclick="openPaperModal('${np.centre}')">Inspect 90 Qs</button>
+        <button class="btn btn-primary btn-sm" onclick="sendPaperDirect('${np.centre}')">Send Paper</button>
+      </div>
+    </div>`;
+  await syncAllUI();
+  showToast(`Traced ${res.tracedCentreName} & assigned ${np.newPaperId}!`, 'success');
+}
+
+function handleDroppedLeakFile(ev) {
+  ev.preventDefault();
+  document.getElementById('ov-dropzone').classList.remove('dragover');
+  const file = ev.dataTransfer.files[0];
+  if (file) traceUploadedTxt(file);
+}
+function handleSelectedLeakFile(input) {
+  if (input.files[0]) traceUploadedTxt(input.files[0]);
+}
+function traceUploadedTxt(file) {
+  const reader = new FileReader();
+  reader.onload = async () => {
+    switchPanel('sandbox');
+    document.getElementById('sbx-custom-input').value = reader.result;
+    await runFullSandbox();
+  };
+  reader.readAsText(file);
+}
+
+async function runFullSandbox() {
+  const btn = document.getElementById('sbx-run-btn');
+  const pill = document.getElementById('sbx-status-pill');
+  btn.disabled = true; btn.textContent = 'Iterating Questions...';
+  pill.className = 'pill pill-soft-amber'; pill.textContent = 'Running...';
+
+  const res = await api('/api/sandbox/trace_and_reissue', 'POST', {
+    sourceCentre: document.getElementById('sbx-centre-select').value,
+    numQuestions: Number(document.getElementById('sbx-count-select').value),
+    mode: document.getElementById('sbx-mode-select').value,
+    customText: document.getElementById('sbx-custom-input').value.trim() || null,
+    autoReissue: document.getElementById('sbx-auto-reissue').checked,
+    sentBy: adminName || 'Admin Sandbox',
+  });
+  btn.disabled = false; btn.textContent = '▶ Start Sandbox Trace';
+  if (!res.ok) { pill.className = 'pill pill-soft-red'; showToast(res.error, 'danger'); return; }
+  pill.className = 'pill pill-soft-green'; pill.textContent = `${res.sandboxId} Complete`;
+
+  const con = document.getElementById('sbx-console-out');
+  const tbody = document.getElementById('sbx-steps-tbody');
+  document.getElementById('sbx-steps-wrap').style.display = 'block';
+  con.innerHTML = ''; tbody.innerHTML = '';
+  for (const ln of (res.consoleLogs || [])) con.innerHTML += colorizeLog(ln);
+  con.scrollTop = con.scrollHeight;
+
+  for (const s of (res.iterationSteps || [])) {
+    const b = s.status==='ISOLATED_EXACT' ? '<span class="pill pill-soft-green">ISOLATED</span>'
+      : (s.status==='NARROWING' ? '<span class="pill pill-soft-blue">NARROWING</span>' : '<span class="pill pill-soft-red">UNMATCHED</span>');
+    tbody.innerHTML += `<tr><td class="mono font-bold text-xs">Q#${s.step}</td><td class="text-xs" style="max-width:280px;">${s.leakedSnippet}</td>
+      <td class="mono font-bold text-xs">${s.matchedQid}</td><td class="mono text-xs">${s.matchMethod} (${(s.similarity*100).toFixed(0)}%)</td>
+      <td class="mono text-xs">${s.centresWithQuestion}/500</td><td class="mono font-bold text-xs" style="color:${s.remainingExactCentres===1?'#059669':'#0F4CFE'};">${s.remainingExactCentres}</td>
+      <td><span class="centre-name text-xs">${s.topSuspectName}</span> <span class="mono text-xs text-muted">(${s.topSuspectCentre})</span></td><td>${b}</td></tr>`;
+  }
+  document.getElementById('sbx-progress-meta').textContent = `${res.sandboxId} • ${res.matchedCount}/${res.totalIterated} matched • ${res.sandboxPath}/sandbox_report.json`;
+
+  const verdict = document.getElementById('sbx-verdict-box');
+  verdict.style.display = 'block';
+  if (res.isHoax) { verdict.innerHTML = `<div style="background:var(--amber-soft); border-radius:12px; padding:14px;" class="text-sm"><strong>Hoax Rejected:</strong> ${res.message}</div>`; return; }
+
+  const np = res.newPaperResult;
+  verdict.innerHTML = `
+    <div style="background:var(--green-soft); border:1.5px solid #A7F3D0; border-radius:14px; padding:16px;">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+        <div class="pill-row">
+          <span class="pill pill-soft-red">LEAKED CENTRE IDENTIFIED</span>
+          ${res.isolatedAtStep ? `<span class="pill pill-solid-blue">Isolated at Q#${res.isolatedAtStep}/${res.totalIterated}</span>` : ''}
+        </div>
+        <span class="mono text-xs font-bold" style="color:var(--green-dark);">Confidence: ${res.confidence}%</span>
+      </div>
+      <div class="centre-name-lg" style="font-size:19px;">${res.tracedCentreName} (${res.tracedCentre})</div>
+      ${np && np.ok ? `
+        <div class="strip-row mt-3" style="box-shadow:none; border:1px solid var(--blue-border);">
+          <div>
+            <div class="text-sm font-bold">Old <span class="mono" style="text-decoration:line-through; color:var(--red);">${np.oldPaperId}</span> &rarr; New <span class="mono" style="color:var(--blue);">${np.newPaperId} (V${np.version})</span></div>
+            <div class="text-xs text-sec mt-1">Quarantined: <strong>${np.quarantinedCount} Qs</strong> &bull; Overlap: <strong style="color:var(--green-dark);">0%</strong> &bull; Diff: <strong>${np.avgDifficulty}</strong> &bull; Slot: <strong class="mono">${np.newSlotLabel}</strong></div>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-soft btn-sm" onclick="openPaperModal('${np.centre}')">Inspect 90 Qs</button>
+            <button class="btn btn-primary btn-sm" onclick="sendPaperDirect('${np.centre}')">Send Paper</button>
+          </div>
+        </div>` : ''}
+    </div>`;
+  await syncAllUI();
+}
+
+/* ===== DISPATCH, SECURITY & ACTIONS ===== */
+async function renderDispatchPreview() {
+  const centre = document.getElementById('disp-centre-select')?.value || 'CENTRE-001';
+  const res = await api('/api/scheduler?centre=' + encodeURIComponent(centre));
+  if (!res.ok) return;
+  const w = res.window;
+  document.getElementById('disp-status-box').innerHTML = `
+    <div class="flex justify-between items-center flex-wrap gap-2">
+      <span class="centre-name">${res.centreName} (${res.centre})</span>
+      <div class="pill-row">
+        <span class="pill ${res.paperStatus==='SENT_TO_CENTRE'?'pill-soft-green':'pill-soft-amber'}">${res.paperStatus}</span>
+        <span class="pill pill-soft-blue">${w.state}</span>
+      </div>
+    </div>
+    <div class="text-sec mt-2">Paper: <strong class="mono">${res.paperId} (V${res.version})</strong> &bull; Diff: <strong>${res.avgDifficulty}</strong> &bull; Slot: <strong class="mono">${w.startLabel} – ${w.endLabel}</strong></div>`;
+  document.getElementById('off-centre-title').textContent = `${res.centreName} (${res.centre})`;
+  document.getElementById('off-channel-badge').textContent = res.offline ? 'Offline QR (20%)' : 'Online';
+  document.getElementById('off-bytes-badge').textContent = res.quorumMet ? `${res.payloadBytes} / 200 B` : 'Locked (3/4)';
+  document.getElementById('off-payload-input').value = res.payload;
+  document.getElementById('off-qr-box').innerHTML = res.qrSvg;
+  document.getElementById('off-qr-title').textContent = `${res.paperId} (V${res.version})`;
+  document.getElementById('off-qr-hash').textContent = res.commitHash;
+}
+
+async function adminAssignAndSend(isCounter) {
+  const centre = document.getElementById('disp-centre-select').value || 'CENTRE-001';
+  const slotVal = document.getElementById('disp-slot-select').value;
+  const res = await api('/api/admin/assign_send', 'POST', {
+    centre,
+    generateFresh: isCounter || document.getElementById('disp-fresh-paper').checked,
+    offsetMinutes: slotVal === 'KEEP' ? null : Number(slotVal),
+    actionType: isCounter ? 'COUNTER_LEAK_REISSUE_SEND' : 'ASSIGN_AND_SEND',
+    sentBy: adminName || 'Admin Trustee',
+  });
+  if (!res.ok) { showToast(res.error, 'danger'); return; }
+  await syncAllUI(); showToast(res.message, 'success');
+}
+
+async function sendPaperDirect(centre) {
+  const res = await api('/api/admin/assign_send', 'POST', {
+    centre, generateFresh: false, offsetMinutes: 0, actionType: 'ASSIGN_AND_SEND', sentBy: adminName || 'Admin Trustee',
+  });
+  if (!res.ok) { showToast(res.error, 'danger'); return; }
+  await syncAllUI(); showToast(res.message, 'success');
+}
+
+async function quickAuthorizeAndDispatch() {
+  await api('/api/trustee/quick3', 'POST', {});
+  const res = await api('/api/paper/dispatch', 'POST', { sentBy: adminName || 'Trustee Quorum' });
+  await syncAllUI();
+  showToast(res.ok ? '3/4 Trustees authorized & all 500 papers dispatched!' : res.error, res.ok ? 'success' : 'danger');
+}
+
+async function bulkDispatchAll() {
+  const res = await api('/api/paper/dispatch', 'POST', { sentBy: adminName || 'Trustee Quorum' });
+  if (!res.ok) { showToast(res.error, 'danger'); return; }
+  await syncAllUI(); showToast(res.message, 'success');
+}
+
+async function counterLeakCentre(centre) {
+  const res = await api('/api/leak/reissue', 'POST', { centre, qids: null, sentBy: adminName || 'Admin Counter-Leak' });
+  if (!res.ok) { showToast(res.error, 'danger'); return; }
+  await syncAllUI(); showToast(`Countered leak at ${res.centreName}: Assigned ${res.newPaperId} (0% overlap)!`, 'success');
+}
+
+function copyOfflinePayload() {
+  const el = document.getElementById('off-payload-input'); el.select(); document.execCommand('copy');
+  showToast('Compact <=200B payload copied!', 'success');
+}
+
+async function downloadCentreTxt(centre) {
+  const res = await api('/api/paper/download_txt', 'POST', { centre });
+  if (!res.ok) { showToast(res.error, 'danger'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([res.content], { type: 'text/plain;charset=utf-8' }));
+  a.download = `${centre}_${res.paperId}.txt`; a.click();
+  showToast(`Exported ${res.filename}!`, 'success');
+}
+
+async function openPaperModal(centre) {
+  const res = await api('/api/paper?centre=' + encodeURIComponent(centre)); if (!res.ok) return;
+  document.getElementById('modal-centre-title').textContent = `${res.centreName} (${res.centre})`;
+  document.getElementById('modal-paper-meta').textContent = `${res.paperId} (V${res.version}) • Status: ${res.status} • Equal Diff: ${res.avgDifficulty} • Hash: ${res.commitHash}`;
+  document.getElementById('modal-tbody').innerHTML = res.questions.map((q, i) => `
+    <tr><td class="text-xs text-muted">${i+1}</td><td class="mono font-bold text-xs">${q.id}</td><td class="text-xs">${q.topic}</td>
+    <td class="mono text-xs">${q.setter}</td><td><span class="pill pill-soft-blue" style="padding:2px 8px; font-size:11px;">${q.tier} (${q.difficulty})</span></td><td class="text-xs">${q.question}</td></tr>`).join('');
+  document.getElementById('paper-modal').classList.add('open');
+}
+function closePaperModal() { document.getElementById('paper-modal').classList.remove('open'); }
+
+async function authorizeTrustee(name) { const res = await api('/api/trustee/authorize','POST',{name, password:document.getElementById('tpw-'+name).value}); if(!res.ok){showToast(res.error,'danger');return;} await syncAllUI(); showToast(res.message,'success'); }
+async function revokeTrustee(name) { await api('/api/trustee/revoke','POST',{name}); await syncAllUI(); }
+async function quickAuthorizeThree() { const res = await api('/api/trustee/quick3','POST',{}); await syncAllUI(); showToast(res.message,'success'); }
+async function fillMemberDemo() { document.getElementById('mg-pw1').value='ck7007'; document.getElementById('mg-pw2').value='ks9009'; document.getElementById('mg-pw3').value='ui1080'; await verifyMemberGate(); }
+async function verifyMemberGate() {
+  const res = await api('/api/centre/member_login','POST',{center:document.getElementById('mg-center').value, pw1:document.getElementById('mg-pw1').value, pw2:document.getElementById('mg-pw2').value, pw3:document.getElementById('mg-pw3').value});
+  const fb = document.getElementById('mg-feedback'), b = document.getElementById('member-gate-badge'), ob = document.getElementById('ov-mg-pill');
+  if(!res.ok){fb.style.color='#EF4444'; fb.textContent=res.error; b.className='pill pill-soft-red'; b.textContent='Denied'; return;}
+  fb.style.color='#059669'; fb.textContent=res.message; b.className='pill pill-soft-green'; b.textContent=`Unlocked: ${res.centerName}`;
+  if(ob){ob.className='pill pill-soft-green'; ob.textContent='Unlocked';}
+  showToast(res.message,'success');
+}
+async function pingPortalMonitor(pingNet=false) {
+  const res = await api('/api/portal/monitor?ping='+(pingNet?'1':'0')); if(!res.ok) return;
+  const b = document.getElementById('pm-state-badge'); b.textContent = res.state;
+  b.className = 'pill '+(res.state==='OPEN'?'pill-soft-green':(res.state==='NOT_OPEN_YET'?'pill-soft-amber':'pill-soft-red'));
+  document.getElementById('pm-url').value = res.url;
+  const st = document.getElementById('pm-start'); if(st && !st.value) st.value = res.startInput;
+  document.getElementById('pm-log').textContent = res.statusLine;
+}
+async function savePortalMonitorConfig() {
+  const res = await api('/api/portal/monitor_config','POST',{url:document.getElementById('pm-url').value, startInput:document.getElementById('pm-start').value});
+  if(!res.ok){showToast(res.error,'danger');return;} await pingPortalMonitor(false); showToast('Monitor updated!','success');
+}
+async function rebuildSqliteBank() { showToast('Rebuilding 3,000 Qs & 500 centres...','info'); const res = await api('/api/admin/rebuild','POST',{}); await syncAllUI(); showToast(res.message,'success'); }
+
+/* ===== STUDENT PORTAL ===== */
+async function handleStudentLogin() {
+  const res = await api('/api/student/login','POST',{name:document.getElementById('stu-login-name').value, password:document.getElementById('stu-login-pw').value, centre:document.getElementById('stu-login-centre').value});
+  const err = document.getElementById('stu-login-err');
+  if(!res.ok){err.textContent=res.error; err.style.display='block'; return;}
+  err.style.display='none'; studentToken = res.token; currentQIndex = 0;
+  document.getElementById('student-login-gate').style.display='none';
+  document.getElementById('student-dashboard').style.display='flex';
+  await refreshStudentDashboard(); showToast(`Welcome to Examination Portal, ${res.name}!`,'success');
+}
+function handleStudentLogout() { studentToken=null; studentData=null; document.getElementById('student-dashboard').style.display='none'; document.getElementById('student-login-gate').style.display='block'; }
+async function refreshStudentDashboard() {
+  if(!studentToken) return;
+  const res = await api('/api/student/state?token='+encodeURIComponent(studentToken)); if(!res.ok) return;
+  studentData = res; const w = res.window;
+  document.getElementById('stu-centre-banner').textContent = `${res.centreName} (${res.centre})`;
+  document.getElementById('stu-name-disp').textContent = res.name;
+  document.getElementById('stu-paper-disp').textContent = `${res.paperId} (V${res.version})`;
+  document.getElementById('stu-slot-disp').textContent = `${w.startLabel} – ${w.endLabel}`;
+
+  const rBox = document.getElementById('stu-reschedule-notice');
+  if(res.rescheduleNote){rBox.style.display='block'; document.getElementById('stu-resched-badge').textContent=res.paperId; document.getElementById('stu-resched-text').textContent=res.rescheduleNote;} else {rBox.style.display='none';}
+
+  const lockEl=document.getElementById('stu-lock-screen'), examEl=document.getElementById('stu-exam-interface'), subEl=document.getElementById('stu-submitted-box');
+  if(res.submitted){lockEl.style.display='none'; examEl.style.display='none'; subEl.style.display='block'; document.getElementById('stu-submit-summary').textContent=res.submitSummary; document.getElementById('stu-timer-val').textContent='SUBMITTED'; return;}
+  subEl.style.display='none';
+
+  if(res.quorumCount < 3 || res.paperStatus !== 'SENT_TO_CENTRE'){
+    lockEl.style.display='block'; examEl.style.display='none';
+    document.getElementById('stu-lock-title').textContent = res.quorumCount < 3 ? 'Awaiting 3-of-4 Trustee Quorum' : 'Awaiting Admin Paper Dispatch';
+    document.getElementById('stu-lock-desc').textContent = 'Papers unlock once at least 3 of 4 Trustees authorize AND the Admin Portal sends the paper to your centre.';
+    document.getElementById('stu-lock-countdown').textContent = `Quorum: ${res.quorumCount}/4 • Status: ${res.paperStatus}`;
+    document.getElementById('stu-timer-val').textContent='LOCKED'; return;
+  }
+  if(w.state === 'PRE'){
+    lockEl.style.display='block'; examEl.style.display='none';
+    document.getElementById('stu-lock-title').textContent='Paper Locked Before Allotted Slot';
+    document.getElementById('stu-lock-desc').textContent=`Unlocks strictly at ${w.startLabel} for 3 hours.`;
+    document.getElementById('stu-lock-countdown').textContent=`Unlocks in ${formatHMS(w.remainingMs)}`;
+    document.getElementById('stu-timer-val').textContent='PRE-EXAM'; return;
+  }
+  if(w.state === 'EXPIRED'){
+    lockEl.style.display='block'; examEl.style.display='none';
+    document.getElementById('stu-lock-title').textContent='3-Hour Exam Window Closed';
+    document.getElementById('stu-lock-desc').textContent=`Slot (${w.startLabel} – ${w.endLabel}) expired.`;
+    document.getElementById('stu-lock-countdown').textContent='00:00:00'; document.getElementById('stu-timer-val').textContent='EXPIRED'; return;
+  }
+  lockEl.style.display='none'; examEl.style.display='grid';
+  document.getElementById('stu-timer-val').textContent = formatHMS(w.remainingMs);
+  renderExamQuestion();
+}
+function renderExamQuestion() {
+  if(!studentData || !studentData.questions) return;
+  const q = studentData.questions[currentQIndex];
+  document.getElementById('exam-q-num').textContent = `Q ${currentQIndex+1} / 90`;
+  document.getElementById('exam-q-topic').textContent = q.topic;
+  document.getElementById('exam-q-diff').textContent = `${q.tier} (${q.difficulty})`;
+  document.getElementById('exam-q-id').textContent = q.id;
+  document.getElementById('exam-q-stem').textContent = q.question;
+  const letters=['A','B','C','D'], opts=[q.a,q.b,q.c,q.d], chosen=studentData.answers[q.id];
+  document.getElementById('exam-options-wrap').innerHTML = opts.map((txt,i) => `
+    <label class="option-row ${chosen===letters[i]?'selected':''}" onclick="selectExamOption('${q.id}','${letters[i]}')">
+      <input type="radio" name="exam-opt" ${chosen===letters[i]?'checked':''} style="accent-color:#0F4CFE;">
+      <span class="text-sm font-bold">${letters[i]}. ${txt}</span></label>`).join('');
+  const c = Object.keys(studentData.answers).length;
+  document.getElementById('exam-answered-count').textContent = `${c} / 90`;
+  document.getElementById('exam-progress-bar').style.width = `${(c/90)*100}%`;
+  document.getElementById('exam-palette').innerHTML = studentData.questions.map((it,i) =>
+    `<button class="${i===currentQIndex?'q-dot current':(studentData.answers[it.id]?'q-dot answered':'q-dot')}" onclick="currentQIndex=${i};renderExamQuestion();">${i+1}</button>`).join('');
+}
+async function selectExamOption(qid,letter){studentData.answers[qid]=letter; renderExamQuestion(); await api('/api/student/answer','POST',{token:studentToken,qid,letter});}
+function moveExamQuestion(d){currentQIndex=Math.max(0,Math.min(89,currentQIndex+d)); renderExamQuestion();}
+async function submitStudentExam(auto=false){if(!studentToken)return; await api('/api/student/submit','POST',{token:studentToken,auto}); await refreshStudentDashboard(); showToast('Submitted & saved to ghost_paper.db!','success');}
+
+/* ===== MASTER SYNC ===== */
+async function syncAllUI() {
+  const st = await api('/api/state');
+  const qOk = st.quorumCount >= 3;
+
+  document.getElementById('nav-q-badge').textContent = `${st.quorumCount}/4`;
+  document.getElementById('nav-q-badge').style.background = qOk ? '#16C768' : '#0F4CFE';
+  document.getElementById('hdr-leak-dot').textContent = st.reissuedCount;
+  document.getElementById('spot-sent-val').textContent = `${st.sentCentresCount} / 500`;
+  document.getElementById('ov-quorum-big').textContent = `${st.quorumCount} / 4`;
+
+  // Milestones card
+  document.getElementById('ms-quorum-txt').textContent = `${st.quorumCount}/4`;
+  document.getElementById('ms-quorum-bar').style.width = `${(st.quorumCount/4)*100}%`;
+  document.getElementById('ms-bank-txt').textContent = `${st.activeBank.toLocaleString()}/3,000`;
+  document.getElementById('ms-bank-bar').style.width = `${(st.activeBank/3000)*100}%`;
+  document.getElementById('ms-sent-txt').textContent = `${st.sentCentresCount}/500`;
+  document.getElementById('ms-sent-bar').style.width = `${(st.sentCentresCount/500)*100}%`;
+  document.getElementById('chart-tooltip-pill').textContent = `${st.sentCentresCount} / 500 Sent`;
+  document.getElementById('ov-audit-trend').innerHTML = `&#8599; ${st.reissuedCount} Countered`;
+
+  // Populate ALL 500 centres into dropdowns once
+  const opts = st.dropdownCentres.map(c => `<option value="${c.centre}">${c.centre} — ${c.centreName}${c.offline?' [OFFLINE]':''}</option>`).join('');
+  for (const id of ['disp-centre-select', 'stu-login-centre']) {
+    const el = document.getElementById(id);
+    if (el && el.options.length === 0) el.innerHTML = opts;
+  }
+  const sbxSel = document.getElementById('sbx-centre-select');
+  if (sbxSel && sbxSel.options.length <= 1) {
+    sbxSel.innerHTML = '<option value="RANDOM">Blind Random Centre (Hidden — Any of 500)</option>' + opts;
+  }
+
+  // Latest Activity card on Overview
+  const lat = document.getElementById('ov-latest-list');
+  if (st.dispatchLog.length > 0) {
+    lat.innerHTML = st.dispatchLog.slice(0, 3).map(d =>
+      `<div class="flex justify-between gap-2"><span class="centre-name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${d.centre_name}</span><span class="mono text-muted">${d.paper_id}</span></div>`
+    ).join('');
+  }
+
+  // Quorum UI
+  document.getElementById('disp-quorum-badge').textContent = `Quorum: ${st.quorumCount} / 4 ${qOk?'✓ Ready':'Locked'}`;
+  document.getElementById('disp-quorum-badge').className = 'pill ' + (qOk ? 'pill-soft-green' : 'pill-soft-amber');
+  document.getElementById('btn-bulk-send-500').disabled = !qOk;
+  document.getElementById('sec-dispatch-btn').disabled = !qOk;
+  document.getElementById('quorum-count-text').textContent = st.quorumCount;
+  document.getElementById('quorum-bar').style.width = `${(st.quorumCount/4)*100}%`;
+  document.getElementById('quorum-status-text').textContent = qOk ? 'QUORUM MET (3/4+)' : 'LOCKED (NEED 3 OF 4)';
+
+  document.getElementById('trustee-cards-grid').innerHTML = st.trustees.map(t => `
+    <div style="background:${t.approved?'var(--green-soft)':'var(--blue-tint)'}; border:1.5px solid ${t.approved?'#A7F3D0':'var(--blue-border)'}; border-radius:14px; padding:14px;">
+      <div class="flex justify-between items-center mb-2"><strong class="text-sm">${t.name}</strong><span class="pill ${t.approved?'pill-soft-green':'pill-soft-blue'}" style="padding:2px 8px; font-size:10.5px;">${t.approved?'✓ Signed':'Pending'}</span></div>
+      ${t.approved
+        ? `<button class="btn btn-ghost btn-sm w-full" onclick="revokeTrustee('${t.name}')">Revoke</button>`
+        : `<div class="flex gap-2"><input id="tpw-${t.name}" class="input mono text-xs" placeholder="${t.name}${currentISTCode()}"><button class="btn btn-primary btn-sm" onclick="authorizeTrustee('${t.name}')">Sign</button></div>`}
+    </div>`).join('');
+
+  document.getElementById('dispatch-log-tbody').innerHTML = st.dispatchLog.length === 0
+    ? `<tr><td colspan="7" class="text-xs text-muted" style="text-align:center; padding:16px;">No papers sent yet. Authorize 3/4 trustees and click "Assign &amp; Send Paper".</td></tr>`
+    : st.dispatchLog.map(d => `<tr><td class="mono text-xs">${d.timestamp}</td><td><span class="centre-name">${d.centre_name}</span></td><td class="mono font-bold text-xs">${d.paper_id}</td>
+      <td><span class="pill ${d.action_type.includes('COUNTER')?'pill-soft-red':'pill-soft-green'}" style="padding:2px 8px; font-size:10.5px;">${d.action_type}</span></td><td class="mono text-xs">${d.channel}</td><td class="mono text-xs">${d.payload_bytes}/200 B</td><td class="text-xs font-bold">${d.sent_by}</td></tr>`).join('');
+
+  document.getElementById('admin-audit-tbody').innerHTML = st.auditLog.length === 0
+    ? `<tr><td colspan="6" class="text-xs text-muted" style="text-align:center; padding:16px;">No leaks countered yet.</td></tr>`
+    : st.auditLog.map(a => `<tr><td class="mono text-xs">${a.timestamp}</td><td><span class="centre-name">${a.centre_name}</span></td><td class="mono text-xs">${a.old_paper_id} &rarr; <strong style="color:var(--blue);">${a.new_paper_id}</strong></td>
+      <td><span class="pill pill-soft-red" style="padding:2px 8px; font-size:10.5px;">${a.quarantined_count} Qs</span></td><td class="mono text-xs font-bold">${a.new_release_time}</td><td class="mono text-xs">${a.payload_bytes}/200 B</td></tr>`).join('');
+
+  await renderDispatchPreview();
+  await renderCentresRegistry();
+  await pingPortalMonitor(false);
+  if (studentToken) await refreshStudentDashboard();
+}
+
+function tickClock() {
+  const now = new Date();
+  const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+  const ist = new Date(utcMs + (5.5 * 3600000));
+  document.getElementById('hdr-live-clock').textContent =
+    `${String(ist.getHours()).padStart(2,'0')}:${String(ist.getMinutes()).padStart(2,'0')}:${String(ist.getSeconds()).padStart(2,'0')}`;
+  updateAdminPwHint();
+  if (studentData && !studentData.submitted && studentData.window && studentData.window.remainingMs > 0) {
+    studentData.window.remainingMs = Math.max(0, studentData.window.remainingMs - 1000);
+    if (studentData.window.state === 'ACTIVE') {
+      document.getElementById('stu-timer-val').textContent = formatHMS(studentData.window.remainingMs);
+      if (studentData.window.remainingMs === 0) submitStudentExam(true);
+    } else if (studentData.window.state === 'PRE') {
+      document.getElementById('stu-lock-countdown').textContent = `Unlocks in ${formatHMS(studentData.window.remainingMs)}`;
+      if (studentData.window.remainingMs === 0) refreshStudentDashboard();
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  await syncAllUI();
+  tickClock();
+  setInterval(tickClock, 1000);
+});
+</script>
+</body>
+</html>

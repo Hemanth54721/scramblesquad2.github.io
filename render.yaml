@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ghost-paper-exam-control-panel
+    runtime: python
+    plan: free
+    buildCommand: echo "Zero external dependencies - Python stdlib only"
+    startCommand: python ghost_paper_app.py
+    envVars:
+      - key: NO_BROWSER
+        value: "1"
+      - key: HOST
+        value: "0.0.0.0"
